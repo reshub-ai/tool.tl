@@ -9,12 +9,12 @@ interface Props {
 
 const API_BASE = import.meta.env.PUBLIC_API_BASE || 'https://api.tool.tl';
 
-type Status = 'open' | 'closed' | 'unknown';
+type Status = 'open' | 'closed' | 'filtered' | 'unknown';
 type Verdict = 'normal' | 'blocked' | 'partial' | 'unreachable' | 'unknown';
 
 interface Result {
   ip: string;
-  port: number;
+  port: number | null;
   foreign: { tcp: Status; icmp: Status };
   domestic: { tcp: Status; icmp: Status };
   verdict: Verdict;
@@ -22,60 +22,60 @@ interface Result {
 
 const i18n: Record<string, Record<string, string>> = {
   en: {
-    ip: 'IP', port: 'Port', test: 'Test', testing: 'Testing…',
+    ip: 'IP', port: 'Port (optional)', test: 'Test', testing: 'Testing…',
     ipPlaceholder: 'e.g. 104.243.19.163', portPlaceholder: 'e.g. 443',
     domesticTcp: 'Domestic TCP', domesticIcmp: 'Domestic ICMP',
     foreignTcp: 'Foreign TCP', foreignIcmp: 'Foreign ICMP',
-    open: 'Open', closed: 'Closed', unknown: 'No node',
+    open: 'Open', closed: 'Closed', filtered: 'No response', unknown: 'Unavailable',
     v_normal_t: 'IP is reachable', v_normal_d: 'The IP responds from both inside and outside China. It does not appear to be blocked.',
     v_blocked_t: 'Likely blocked by GFW', v_blocked_d: 'The IP is reachable from outside China but not from inside. It is most likely blocked.',
     v_partial_t: 'Partially reachable', v_partial_d: 'Some probes differ between domestic and foreign — likely port-level blocking or partial interference.',
-    v_unreachable_t: 'Server unreachable', v_unreachable_d: 'The IP does not respond from either location. The server may be down or the port closed.',
-    v_unknown_t: 'Domestic node not connected', v_unknown_d: 'No domestic probe node is configured, so GFW blocking cannot be determined. Foreign results are shown.',
+    v_unreachable_t: 'No response', v_unreachable_d: 'No probe received a response. This does not prove the server is down or the port is closed.',
+    v_unknown_t: 'Probe unavailable', v_unknown_d: 'A domestic or overseas probe is unavailable, so GFW blocking cannot be determined.',
     invalidIp: 'Please enter a valid IPv4 address.',
-    intro: 'Check whether an IP / port is blocked by the GFW. We probe TCP + ICMP from both a China node and an overseas node and compare.',
+    intro: 'Check IP and optional port connectivity. Leave the port blank to test only whether the IP responds. GFW checks require an actual probe inside China.',
   },
   'zh-CN': {
-    ip: 'IP', port: '端口', test: '测试', testing: '测试中…',
-    ipPlaceholder: '例如 104.243.19.163', portPlaceholder: '例如 443',
+    ip: 'IP', port: '端口（可选）', test: '测试', testing: '测试中…',
+    ipPlaceholder: '例如 104.243.19.163', portPlaceholder: '留空则仅检测 IP 连通性',
     domesticTcp: '国内 TCP', domesticIcmp: '国内 ICMP',
     foreignTcp: '国外 TCP', foreignIcmp: '国外 ICMP',
-    open: 'Open', closed: 'Closed', unknown: '无节点',
+    open: 'Open', closed: 'Closed', filtered: '无响应', unknown: '不可用',
     v_normal_t: 'IP 正常可达', v_normal_d: '国内、国外均可访问该 IP，未发现被墙迹象。',
     v_blocked_t: '疑似被墙', v_blocked_d: '该 IP 国外可达但国内不通，极有可能已被 GFW 封锁。',
     v_partial_t: '部分可达', v_partial_d: '国内外探测结果不一致——可能是端口级封锁或部分干扰。',
-    v_unreachable_t: '服务器不可达', v_unreachable_d: '国内外均无响应，服务器可能宕机或端口未开放。',
-    v_unknown_t: '未接入国内节点', v_unknown_d: '尚未配置国内探测节点，无法判断是否被墙，仅显示国外结果。',
+    v_unreachable_t: '未收到响应', v_unreachable_d: '探测点没有收到响应；这不能证明服务器宕机或端口关闭。',
+    v_unknown_t: '探测节点不可用', v_unknown_d: '国内或国外探测没有返回结果，因此无法判断是否被墙。',
     invalidIp: '请输入有效的 IPv4 地址。',
-    intro: '检测某个 IP / 端口是否被 GFW 封锁。我们从国内节点和国外节点分别做 TCP + ICMP 探测并对比。',
+    intro: '检测 IP / 指定端口的连通性。端口可留空；留空时仅检查 IP 响应。判断是否被墙需要真实的国内探测点。',
   },
   'zh-TW': {
-    ip: 'IP', port: '埠', test: '測試', testing: '測試中…',
+    ip: 'IP', port: '埠（可選）', test: '測試', testing: '測試中…',
     ipPlaceholder: '例如 104.243.19.163', portPlaceholder: '例如 443',
     domesticTcp: '國內 TCP', domesticIcmp: '國內 ICMP',
     foreignTcp: '國外 TCP', foreignIcmp: '國外 ICMP',
-    open: 'Open', closed: 'Closed', unknown: '無節點',
+    open: 'Open', closed: 'Closed', filtered: '無回應', unknown: '無法使用',
     v_normal_t: 'IP 正常可達', v_normal_d: '國內、國外均可存取該 IP，未發現被牆跡象。',
     v_blocked_t: '疑似被牆', v_blocked_d: '該 IP 國外可達但國內不通，極有可能已被 GFW 封鎖。',
     v_partial_t: '部分可達', v_partial_d: '國內外探測結果不一致——可能是埠級封鎖或部分干擾。',
-    v_unreachable_t: '伺服器不可達', v_unreachable_d: '國內外均無回應，伺服器可能當機或埠未開放。',
-    v_unknown_t: '未接入國內節點', v_unknown_d: '尚未設定國內探測節點，無法判斷是否被牆，僅顯示國外結果。',
+    v_unreachable_t: '未收到回應', v_unreachable_d: '探測點沒有收到回應；這不能證明伺服器當機或埠已關閉。',
+    v_unknown_t: '探測節點無法使用', v_unknown_d: '國內或國外探測沒有傳回結果，因此無法判斷是否被封鎖。',
     invalidIp: '請輸入有效的 IPv4 位址。',
-    intro: '檢測某個 IP / 埠是否被 GFW 封鎖。我們從國內節點和國外節點分別做 TCP + ICMP 探測並對比。',
+    intro: '檢測 IP 與可選埠的連通性。埠留空時只檢查 IP 是否有回應；判斷封鎖需要實際的中國境內探測點。',
   },
   ja: {
-    ip: 'IP', port: 'ポート', test: 'テスト', testing: 'テスト中…',
+    ip: 'IP', port: 'ポート（任意）', test: 'テスト', testing: 'テスト中…',
     ipPlaceholder: '例: 104.243.19.163', portPlaceholder: '例: 443',
     domesticTcp: '国内 TCP', domesticIcmp: '国内 ICMP',
     foreignTcp: '国外 TCP', foreignIcmp: '国外 ICMP',
-    open: 'Open', closed: 'Closed', unknown: 'ノードなし',
+    open: 'Open', closed: 'Closed', filtered: '応答なし', unknown: '利用不可',
     v_normal_t: 'IP に到達可能', v_normal_d: '中国国内・国外の両方からアクセスでき、ブロックの兆候はありません。',
     v_blocked_t: 'GFW でブロックの可能性', v_blocked_d: '国外からは到達できますが国内からは不可。ブロックされている可能性が高いです。',
     v_partial_t: '一部到達可能', v_partial_d: '国内外で結果が異なります。ポート単位のブロックや部分的な干渉の可能性があります。',
-    v_unreachable_t: 'サーバー到達不可', v_unreachable_d: '国内外どちらからも応答なし。サーバー停止かポート未開放の可能性。',
-    v_unknown_t: '国内ノード未接続', v_unknown_d: '国内プローブノードが未設定のためブロック判定不可。国外結果のみ表示します。',
+    v_unreachable_t: '応答なし', v_unreachable_d: 'プローブから応答を確認できませんでした。サーバー停止やポート閉鎖を証明するものではありません。',
+    v_unknown_t: 'プローブ利用不可', v_unknown_d: '国内または国外のプローブ結果がないため、ブロック判定はできません。',
     invalidIp: '有効な IPv4 アドレスを入力してください。',
-    intro: 'IP / ポートが GFW にブロックされているか検査します。国内ノードと国外ノードから TCP + ICMP を探測し比較します。',
+    intro: 'IP と任意のポートの到達性を確認します。ポートを空欄にすると IP の応答だけを確認します。GFW 判定には中国国内のプローブが必要です。',
   },
 };
 
@@ -112,6 +112,7 @@ function StatusPill({ status, t }: { status: Status; t: Record<string, string> }
   const map: Record<Status, { color: string; bg: string; label: string }> = {
     open:    { color: '#10b981', bg: 'rgba(16,185,129,0.12)', label: t.open },
     closed:  { color: '#ef4444', bg: 'rgba(239,68,68,0.12)',  label: t.closed },
+    filtered:{ color: '#f59e0b', bg: 'rgba(245,158,11,0.12)', label: t.filtered },
     unknown: { color: '#94a3b8', bg: 'rgba(100,116,139,0.12)', label: t.unknown },
   };
   const s = map[status];
@@ -233,11 +234,11 @@ export default function IpBlockTestTool({ slug, locale }: Props) {
               fontFamily: 'monospace', fontSize: '0.85rem', color: 'var(--color-text-secondary)',
               padding: '0.5rem 0.25rem', borderBottom: '1px solid var(--color-border)',
             }}>
-              {result.ip}:{result.port}
+              {result.port ? `${result.ip}:${result.port}` : result.ip}
             </div>
-            <Row label={t.domesticTcp} status={result.domestic.tcp} t={t} />
+            {result.port !== null && <Row label={t.domesticTcp} status={result.domestic.tcp} t={t} />}
             <Row label={t.domesticIcmp} status={result.domestic.icmp} t={t} />
-            <Row label={t.foreignTcp} status={result.foreign.tcp} t={t} />
+            {result.port !== null && <Row label={t.foreignTcp} status={result.foreign.tcp} t={t} />}
             <Row label={t.foreignIcmp} status={result.foreign.icmp} t={t} />
           </div>
         </div>
