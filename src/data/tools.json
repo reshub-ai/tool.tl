@@ -4437,7 +4437,6 @@
       "component": "ExifViewer",
       "keywords": "exif metadata image photo gps camera info viewer free online jpg png tiff",
       "apiType": "convert",
-      "apiEndpoint": "/exif-viewer/api",
       "variants": [
         {
           "slug": "online",

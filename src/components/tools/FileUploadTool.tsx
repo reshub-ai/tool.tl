@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useEffect, type DragEvent, type ChangeEvent } from 'react';
+import ExifLocalViewer from './ExifLocalViewer';
 
 interface Props {
   slug: string;
@@ -27,7 +28,6 @@ const ACCEPT_MAP: Record<string, string> = {
   'barcode-reader': '.png,.jpg,.jpeg,.gif,.bmp,.webp',
   'barcode-qr-decoder': '.png,.jpg,.jpeg,.gif,.bmp,.webp',
   'to-mp4': '.mp4,.avi,.mov,.mkv,.webm,.flv',
-  'exif-viewer': '.jpg,.jpeg,.png,.tiff,.webp',
   'exif-auto-orient': '.jpg,.jpeg',
   'qrcode': '',
   'chinese-to-pinyin': '',
@@ -57,7 +57,6 @@ const OUTPUT_NAME: Record<string, string> = {
   'barcode-reader': 'tool.tl-decoded.txt',
   'barcode-qr-decoder': 'tool.tl-decoded.txt',
   'to-mp4': 'tool.tl-video.mp4',
-  'exif-viewer': 'tool.tl-exif.json',
   'exif-auto-orient': 'tool.tl-fixed.jpg',
 };
 
@@ -217,6 +216,8 @@ export default function FileUploadTool({ slug, apiEndpoint, locale }: Props) {
   };
 
   const upload = async () => {
+    // EXIF Viewer uses its browser-only parser below and must never send the selected file to the API.
+    if (slug === 'exif-viewer') return;
     if (files.length === 0) return;
     setStatus('uploading');
     setMessage(t.uploading);
@@ -237,8 +238,8 @@ export default function FileUploadTool({ slug, apiEndpoint, locale }: Props) {
         return;
       }
 
-      // exif-viewer / exif-auto-orient 后端读取的字段名是 image，其余接口是 file
-      const fileField = slug === 'exif-viewer' || slug === 'exif-auto-orient' ? 'image' : 'file';
+      // exif-auto-orient backend reads `image`; the other upload APIs read `file`.
+      const fileField = slug === 'exif-auto-orient' ? 'image' : 'file';
       const formData = new FormData();
       if (multi) {
         files.forEach((f) => formData.append(fileField, f));
@@ -327,6 +328,8 @@ export default function FileUploadTool({ slug, apiEndpoint, locale }: Props) {
       setZipping(false);
     }
   };
+
+  if (slug === 'exif-viewer') return <ExifLocalViewer locale={locale} />;
 
   return (
     <div className="tool-upload-area">
