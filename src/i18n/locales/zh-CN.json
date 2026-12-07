@@ -80,7 +80,7 @@
   "tool.faq_free_q": "{name} 是免费的吗？",
   "tool.faq_free_a": "是的，{name} 完全免费，无需注册。",
   "tool.faq_safe_q": "使用 {name} 数据安全吗？",
-  "tool.faq_safe_a": "是的。大部分处理在浏览器中完成。上传的文件在服务器端处理后会自动删除。",
+  "tool.faq_safe_a": "数据处理方式取决于具体工具。使用前请查看页面上显示的说明。",
   "footer.friendly_links": "友情链接",
   "404.title": "页面未找到",
   "404.message": "抱歉，您访问的页面不存在。",
