@@ -1,0 +1,34 @@
+{
+  "en": {
+    "title": "What changes in the downloaded file?",
+    "summary": "This tool decodes the photo and creates a new image in your browser. It does not copy the original EXIF metadata. JPEG and WebP are re-encoded: even at 100% quality, the output is not a lossless copy. Keep your original file.",
+    "formats": "JPEG, PNG and WebP are the supported input formats. HEIC, TIFF, RAW and animated images are not supported here. PNG keeps transparency; the quality slider applies to JPEG and WebP. The browser applies the photo's display orientation before export.",
+    "steps": ["Open the original in EXIF Viewer and note any GPS coordinates, camera identifiers and capture time.", "Clean a copy, download it, then open that downloaded file in EXIF Viewer. Check that the sensitive fields are absent and that the image still looks right.", "Inspect visible details too: faces, street signs, reflections and the filename can still identify someone. Removing metadata does not anonymize the image itself."],
+    "verify": "Check the downloaded copy",
+    "unsupported": "Use JPEG, PNG or WebP. Convert HEIC, TIFF or RAW to a supported format first; keep the original."
+  },
+  "zh-cn": {
+    "title": "下载后的文件有哪些变化？",
+    "summary": "工具在浏览器内解码照片并生成新图片，不复制原文件的 EXIF 元数据。JPEG 和 WebP 会重新编码，即使质量设为 100% 也不是无损副本。请保留原文件。",
+    "formats": "支持输入 JPEG、PNG 和 WebP；这里不支持 HEIC、TIFF、RAW 和动图。PNG 保留透明度；质量滑块适用于 JPEG 和 WebP。导出时保留浏览器解码后的照片显示方向。",
+    "steps": ["先在 EXIF 查看器中打开原图，记录是否存在 GPS 坐标、相机标识和拍摄时间。", "清除并下载副本，再将下载的文件放入 EXIF 查看器，确认敏感字段消失，并检查画面方向和质量。", "同时检查人脸、路牌、反光和文件名。这些内容仍可能识别个人；清除元数据不等于图片匿名化。"],
+    "verify": "检查下载的副本",
+    "unsupported": "请选择 JPEG、PNG 或 WebP。请先将 HEIC、TIFF 或 RAW 转为支持的格式，并保留原文件。"
+  },
+  "zh-tw": {
+    "title": "下載後的檔案有哪些變化？",
+    "summary": "工具在瀏覽器內解碼照片並產生新圖片，不複製原始檔案的 EXIF 中繼資料。JPEG 和 WebP 會重新編碼，即使品質設為 100% 也不是無損副本。請保留原始檔案。",
+    "formats": "支援輸入 JPEG、PNG 和 WebP；此處不支援 HEIC、TIFF、RAW 和動畫圖片。PNG 保留透明度；品質滑桿適用於 JPEG 和 WebP。匯出時保留瀏覽器解碼後的照片顯示方向。",
+    "steps": ["先在 EXIF 檢視器開啟原圖，記錄是否存在 GPS 座標、相機識別資訊和拍攝時間。", "清除並下載副本，再將下載的檔案放入 EXIF 檢視器，確認敏感欄位消失，並檢查畫面方向和品質。", "同時檢查人臉、路牌、反光和檔名。這些內容仍可能識別個人；清除中繼資料不等於圖片匿名化。"],
+    "verify": "檢查下載的副本",
+    "unsupported": "請選擇 JPEG、PNG 或 WebP。請先將 HEIC、TIFF 或 RAW 轉為支援的格式，並保留原始檔案。"
+  },
+  "ja": {
+    "title": "ダウンロードしたファイルの変更点",
+    "summary": "ブラウザ内で写真をデコードして新しい画像を生成し、元の EXIF メタデータはコピーしません。JPEG と WebP は再エンコードされ、品質 100% でも無損失のコピーにはなりません。元のファイルを保管してください。",
+    "formats": "JPEG、PNG、WebP に対応しています。HEIC、TIFF、RAW、アニメーション画像は対象外です。PNG は透明度を保持し、品質設定は JPEG と WebP に適用されます。ブラウザでデコードされた写真の表示方向で出力します。",
+    "steps": ["元の写真を EXIF ビューアで開き、GPS 座標、カメラ識別情報、撮影日時を確認します。", "削除後のファイルをダウンロードし、EXIF ビューアで再度開いて機密項目が残っていないか確認します。画像の方向と品質も確認してください。", "顔、標識、反射、ファイル名にも個人情報が残る場合があります。メタデータの削除だけでは写真そのものを匿名化できません。"],
+    "verify": "ダウンロードしたコピーを確認",
+    "unsupported": "JPEG、PNG、WebP を選択してください。HEIC、TIFF、RAW は対応形式へ変換し、元のファイルを保管してください。"
+  }
+}
