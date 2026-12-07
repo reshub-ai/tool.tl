@@ -1,0 +1,68 @@
+export interface ReadDiagnostic { code: string; format: string; reader: string; mimeMismatch?: boolean; nameMismatch?: boolean }
+const en = {
+  previewUnavailable: 'This browser could not preview the file. Check the reading diagnostics; a preview failure alone does not prove file damage.',
+  title: 'Reading diagnostics', intro: 'Reading diagnostics distinguish format limits, unreadable input and returned fields; a parse failure alone does not prove file damage.',
+  format: 'Header signature', reader: 'Metadata reader', unknown: 'Not identified',
+  mismatch: 'The header signature differs from the supplied image type or a recognized filename extension. Renaming does not convert a file. Processing uses the detected format where supported.',
+  limits: 'Signature detection checks at most the first 512 bytes. It does not validate the complete image. Metadata parsing and browser image display are separate capabilities; neither certifies privacy or authenticity.',
+  messages: {
+    'empty-file': { title: 'The selected file is empty', next: 'Select a non-empty original or export/download it again.' },
+    'unsupported-format': { title: 'This metadata reader does not support the detected format', next: 'Use an independent reader that supports this format, such as ExifTool. The browser may still display the image; re-encoding is a separate option, not successful metadata verification.' },
+    'unrecognized-format': { title: 'No supported image signature identified', next: 'Check that this is an original image rather than a webpage, incomplete download or renamed file. Try exporting a JPEG/PNG or another reader; this result alone does not establish damage.' },
+    'file-read-failed': { title: 'The selected bytes could not be accessed', next: 'Select the file again. If it is cloud-only, download it locally first; retry or use another reader.' },
+    'parse-failed': { title: 'The reader could not complete metadata parsing', next: 'The structure may be unsupported, incomplete or malformed, or the reader may have failed. Try the original file and an independent reader. This does not prove file damage or absence of metadata.' },
+    'read-empty': { title: 'Parsing completed without returned fields', next: 'There are no fields to show from this reader. Unsupported metadata may remain; inspect the actual sharing copy with another reader if needed.' },
+    'read-fields': { title: 'The reader returned fields', next: 'Review the categories and comparison below. Returned fields do not mean every metadata container has been inspected.' },
+  },
+};
+export const readDiagnosticsCopy = {
+  en,
+  'zh-cn': {
+    previewUnavailable: '此浏览器无法预览该文件。请参考读取诊断；仅凭预览失败不能认定文件损坏。',
+    title: '读取诊断', intro: '读取诊断区分格式限制、文件读取失败和字段返回情况；仅凭解析失败不能认定文件损坏。',
+    format: '文件头识别', reader: '元数据读取器', unknown: '未识别',
+    mismatch: '文件头与声明的图片类型或已知后缀不一致。改名不等于格式转换；支持处理时会以识别到的格式为准。',
+    limits: '文件头识别最多检查前 512 字节，不验证整张图片是否有效。元数据解析与浏览器图片显示是两种独立能力，均不保证隐私安全或内容真实。',
+    messages: {
+      'empty-file': { title: '所选文件为空', next: '请选择非空的原始文件，或重新导出、下载文件。' },
+      'unsupported-format': { title: '当前元数据读取器不支持识别到的格式', next: '请使用支持此格式的独立读取器，例如 ExifTool。浏览器仍可能显示图片；重新编码是另一项操作，不代表元数据复查成功。' },
+      'unrecognized-format': { title: '未识别到支持的图片文件头', next: '请确认选择的是原始图片，而非网页、不完整下载或改名后的其他文件。可重新导出 JPEG/PNG，或用另一款读取器检查；仅此结果不能证明文件损坏。' },
+      'file-read-failed': { title: '无法访问所选文件的字节', next: '请重新选择文件；若文件仅保存在云端，请先下载到本机，再重试或使用其他读取器。' },
+      'parse-failed': { title: '读取器未能完成元数据解析', next: '可能是结构不受支持、文件不完整或结构异常，也可能是读取器自身问题。请用原件及独立读取器复核；不据此认定损坏或没有元数据。' },
+      'read-empty': { title: '解析完成，但未返回字段', next: '当前没有可展示的字段，文件中仍可能有读取器不支持的元数据；有需要时请用其他读取器检查实际分享副本。' },
+      'read-fields': { title: '读取器已返回字段', next: '请查看下方分类及对照结果。返回字段不代表所有元数据容器均已检查。' },
+    },
+  },
+  'zh-tw': {
+    previewUnavailable: '此瀏覽器無法預覽此檔案。請參考讀取診斷；僅憑預覽失敗不能認定檔案損壞。',
+    title: '讀取診斷', intro: '讀取診斷區分格式限制、檔案讀取失敗與欄位回傳情況；僅憑解析失敗不能認定檔案損壞。',
+    format: '檔案標頭識別', reader: '中繼資料讀取器', unknown: '未識別',
+    mismatch: '檔案標頭與宣告的圖片類型或已知副檔名不一致。改名不等於格式轉換；支援處理時會以識別的格式為準。',
+    limits: '標頭識別最多檢查前 512 位元組，不驗證整張圖片是否有效。中繼資料解析與瀏覽器圖片顯示是兩種獨立能力，均不保證隱私安全或內容真實。',
+    messages: {
+      'empty-file': { title: '所選檔案為空', next: '請選擇非空的原始檔，或重新匯出、下載檔案。' },
+      'unsupported-format': { title: '目前的中繼資料讀取器不支援所識別的格式', next: '請使用支援此格式的獨立讀取器，例如 ExifTool。瀏覽器仍可能顯示圖片；重新編碼是另一項操作，不代表中繼資料複查成功。' },
+      'unrecognized-format': { title: '未識別到支援的圖片標頭', next: '請確認是原始圖片，而非網頁、不完整下載或改名後的其他檔案。可重新匯出 JPEG/PNG 或使用其他讀取器；此結果無法證明檔案損壞。' },
+      'file-read-failed': { title: '無法存取所選檔案的位元組', next: '請重新選檔；若檔案僅存於雲端，請先下載至本機，再重試或使用其他讀取器。' },
+      'parse-failed': { title: '讀取器未能完成中繼資料解析', next: '可能是結構不受支援、檔案不完整、結構異常或讀取器本身問題。請以原件與獨立讀取器複核；不據此認定損壞或沒有中繼資料。' },
+      'read-empty': { title: '解析完成，但未傳回欄位', next: '目前沒有可顯示欄位，仍可能有不受支援的中繼資料；需要時請用其他讀取器檢查實際分享副本。' },
+      'read-fields': { title: '讀取器已傳回欄位', next: '請查看下方分類與比較；不代表所有中繼資料容器均已檢查。' },
+    },
+  },
+  ja: {
+    previewUnavailable: 'このブラウザーではファイルをプレビューできません。読み取り診断を確認してください。表示失敗だけで破損とは判定しません。',
+    title: '読み取り診断', intro: '形式の制限、読み取り失敗、項目の取得を区別します。解析失敗だけでファイル破損とは判定しません。',
+    format: 'ヘッダーの識別', reader: 'メタデータリーダー', unknown: '未識別',
+    mismatch: 'ヘッダーが申告された画像形式または既知の拡張子と一致しません。名前の変更は形式変換ではありません。対応する処理では識別した形式を使用します。',
+    limits: '先頭512バイトまでの識別で、画像全体の有効性は検証しません。メタデータ解析とブラウザーでの画像表示は別の機能です。プライバシーや真正性を保証しません。',
+    messages: {
+      'empty-file': { title: '選択したファイルは空です', next: '空でない元のファイルを選ぶか、再度エクスポート・ダウンロードしてください。' },
+      'unsupported-format': { title: 'このメタデータリーダーは識別した形式に未対応です', next: 'ExifToolなど、この形式に対応する別のリーダーで確認してください。画像表示が可能でも、再エンコードは別の操作であり、メタデータ検証成功ではありません。' },
+      'unrecognized-format': { title: '対応する画像ヘッダーを識別できません', next: '元の画像かどうか確認してください。Webページ、不完全なダウンロード、改名した他のファイルの可能性もあります。JPEG/PNGで再出力するか別のリーダーを使ってください。破損とは断定しません。' },
+      'file-read-failed': { title: '選択したファイルのバイト列にアクセスできません', next: '選択し直してください。クラウド上だけにある場合は端末にダウンロードしてから再試行するか、別のリーダーを使用してください。' },
+      'parse-failed': { title: 'メタデータの解析を完了できませんでした', next: '未対応の構造、不完全なファイル、構造の異常、リーダー自身の問題などが考えられます。元のファイルと別のリーダーで確認してください。破損やメタデータの不在とは断定しません。' },
+      'read-empty': { title: '解析は完了しましたが項目を取得できませんでした', next: '表示できる項目はありませんが、未対応のメタデータが残る可能性があります。必要に応じて実際の共有用コピーを別のリーダーで確認してください。' },
+      'read-fields': { title: '項目を取得しました', next: '下の分類と比較を確認してください。すべてのメタデータコンテナを検査したことにはなりません。' },
+    },
+  },
+};

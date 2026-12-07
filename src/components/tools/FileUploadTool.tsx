@@ -1,5 +1,6 @@
-import { useState, useRef, useCallback, useEffect, type DragEvent, type ChangeEvent } from 'react';
-import ExifLocalViewer from './ExifLocalViewer';
+import { lazy, Suspense, useState, useRef, useCallback, useEffect, type DragEvent, type ChangeEvent } from 'react';
+
+const ExifLocalViewer = lazy(() => import('./ExifLocalViewer'));
 
 interface Props {
   slug: string;
@@ -329,7 +330,7 @@ export default function FileUploadTool({ slug, apiEndpoint, locale }: Props) {
     }
   };
 
-  if (slug === 'exif-viewer') return <ExifLocalViewer locale={locale} />;
+  if (slug === 'exif-viewer') return <Suspense fallback={<p role="status" className="text-sm">Loading EXIF workbench…</p>}><ExifLocalViewer locale={locale} /></Suspense>;
 
   return (
     <div className="tool-upload-area">

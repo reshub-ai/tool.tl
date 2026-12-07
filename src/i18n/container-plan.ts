@@ -1,0 +1,38 @@
+export const containerPlanCopy = {
+  en: {
+    title: 'Preview whole-segment removal', intro: 'Whole-container cleanup previews the exact segments and bytes to remove and the segments that remain. It does not interpret every segment or remove all personal information.',
+    checking: 'Checking this file and the selected containers…', removed: 'Segments to remove', remaining: 'Segments retained in the proposed copy',
+    before: 'Current file', after: 'Proposed copy', reduction: 'Bytes removed', none: 'No APP/COM segments remain in this inventory; visible content still needs review.',
+    pending: 'This preview has not created a downloadable copy. Generation rechecks the input and verifies the output.',
+    scope: 'IDs belong to each file’s segment order, not a camera or person. Names, rights, editing settings or previews inside a selected segment are removed together, even if their contents could not be read.',
+    warning: 'Retained EXIF may still contain GPS, identifiers, MakerNotes and thumbnails. ICC, decoder data and unknown APP segments are retained. Inventory is not a contents check or a privacy certificate.',
+    blocked: 'These choices cannot produce a copy.', 'read-failed': 'The whole file could not be read. Select it again; no copy was created.', 'too-large': 'The file exceeds the 30 MiB preview limit or has an invalid size.',
+  },
+  'zh-cn': {
+    title: '整段删除前预览', intro: '按容器清理会预览实际将删除的数据段与字节，以及副本仍保留的段。不解读全部段内容，也不代表删除全部个人信息。',
+    checking: '正在检查当前文件与所选容器…', removed: '将删除的数据段', remaining: '拟生成副本保留的数据段',
+    before: '当前文件', after: '拟生成副本', reduction: '减少字节', none: '此清单中不再保留 APP/COM 数据段；画面内容仍需检查。',
+    pending: '本次预览未生成可下载副本。实际生成时会重新检查输入并验证输出。',
+    scope: '编号对应各文件的数据段顺序，不是设备或个人编号。选中段中的姓名、版权、编辑设置或预览会一起删除，即使未能读取其中内容。',
+    warning: '保留的 EXIF 仍可能含 GPS、标识、厂商私有数据和缩略图；ICC、解码数据和未知 APP 段也会保留。清单不是内容检查或隐私认证。',
+    blocked: '当前选项无法生成副本。', 'read-failed': '无法完整读取文件，请重新选择；未生成副本。', 'too-large': '文件超过 30 MiB 预览上限，或大小无效。',
+  },
+  'zh-tw': {
+    title: '整段刪除前預覽', intro: '按容器清理會預覽實際將刪除的區段與位元組，以及副本仍保留的區段。不解讀全部區段內容，也不代表刪除全部個人資訊。',
+    checking: '正在檢查目前檔案與所選容器…', removed: '將刪除的區段', remaining: '擬產生副本保留的區段',
+    before: '目前檔案', after: '擬產生副本', reduction: '減少位元組', none: '此清單中不再保留 APP/COM 區段；畫面內容仍需檢查。',
+    pending: '本次預覽未產生可下載副本。實際產生時會重新檢查輸入並驗證輸出。',
+    scope: '編號對應各檔案的區段順序，不是裝置或個人編號。選中區段中的姓名、版權、編輯設定或預覽會一併刪除，即使未能讀取其中內容。',
+    warning: '保留的 EXIF 仍可能含 GPS、識別資訊、廠商私有資料與縮圖；ICC、解碼資料與未知 APP 區段也會保留。清單不是內容檢查或隱私認證。',
+    blocked: '目前選項無法產生副本。', 'read-failed': '無法完整讀取檔案，請重新選擇；未產生副本。', 'too-large': '檔案超過 30 MiB 預覽上限，或大小無效。',
+  },
+  ja: {
+    title: 'セグメント全体の削除前プレビュー', intro: 'コンテナ削除では、削除対象の正確なセグメントとバイト数、残るセグメントを事前表示します。全内容の解析や、すべての個人情報の削除ではありません。',
+    checking: '現在のファイルと選択したコンテナを確認中…', removed: '削除対象のセグメント', remaining: '作成予定のコピーに残るセグメント',
+    before: '現在のファイル', after: '作成予定のコピー', reduction: '削減バイト数', none: 'この一覧に APP/COM は残りませんが、画面内容は別に確認してください。',
+    pending: 'このプレビューでは保存できるコピーを作成していません。作成時に入力を再確認し、出力を検証します。',
+    scope: '番号は各ファイルのセグメント順序で、機器や個人の番号ではありません。対象内の名前、権利、編集設定、プレビューは、内容が読み取れなくても一緒に削除します。',
+    warning: '保持する EXIF に GPS、識別情報、メーカー独自情報、サムネイルが残る場合があります。ICC、復号データ、不明 APP も保持します。一覧は内容検査やプライバシー認証ではありません。',
+    blocked: '現在の選択ではコピーを作成できません。', 'read-failed': 'ファイル全体を読めませんでした。再選択してください。コピーは未作成です。', 'too-large': '30 MiB のプレビュー上限を超えたか、サイズが無効です。',
+  },
+};

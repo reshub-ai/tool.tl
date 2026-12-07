@@ -1,0 +1,38 @@
+export const selectivePlanCopy = {
+  en: {
+    intro: 'In the cleanup task, preview which selected standard EXIF records can be removed before creating a copy. No-match and unsupported structures are explained before generation; other metadata sources remain a separate check.',
+    title: 'Preview before creating a copy', checking: 'Checking this file and your current choices…', ready: 'EXIF records selected for removal',
+    records: 'Show directory and tag IDs (no values)', pending: 'No downloadable copy has been created. Creation will recheck the input and verify the output.',
+    scope: 'This preview covers only the selected standard EXIF records, not all personal information. XMP, IPTC, MakerNotes, embedded images and visible content need separate review.',
+    size: 'File size stays unchanged: selected allocations are cleared, not compacted. This is not a file-size compressor.',
+    blocked: 'A copy cannot be created with these choices.', next: 'Adjust the categories, or inspect other metadata sources. Re-encoding is a separate, explicit choice and may change the image.',
+    'read-failed': 'The preview could not read the complete file. Select the file again; no copy was created.', 'too-large': 'The file exceeds the preview limit of 30 MiB or has an invalid size.',
+  },
+  'zh-cn': {
+    intro: '进入清理任务后，先预览所选标准 EXIF 记录能否移除，再生成副本。无匹配字段或不支持的结构会提前说明；其他元数据来源仍需单独检查。',
+    title: '生成副本前预览', checking: '正在检查当前文件和所选类别…', ready: '将移除的 EXIF 记录数',
+    records: '查看目录与标签编号（不含字段值）', pending: '尚未生成可下载副本。实际生成时会重新检查输入并验证输出。',
+    scope: '预览只覆盖所选标准 EXIF 记录，不代表全部个人信息。XMP、IPTC、厂商私有数据、内嵌图片和画面内容仍需单独复查。',
+    size: '文件大小保持不变：清空选定分配区域，不压缩整理空间；这不是体积压缩工具。',
+    blocked: '当前选项无法生成副本。', next: '可调整类别，或检查其他元数据来源。重新编码是另行明确选择的操作，可能改变图像。',
+    'read-failed': '预览无法完整读取文件，请重新选择文件；未生成副本。', 'too-large': '文件超过 30 MiB 预览上限，或大小无效。',
+  },
+  'zh-tw': {
+    intro: '進入清理任務後，先預覽所選標準 EXIF 記錄能否移除，再產生副本。無相符欄位或不支援的結構會提前說明；其他中繼資料來源仍需個別檢查。',
+    title: '產生副本前預覽', checking: '正在檢查目前檔案與所選類別…', ready: '將移除的 EXIF 記錄數',
+    records: '查看目錄與標籤編號（不含欄位值）', pending: '尚未產生可下載副本。實際產生時會重新檢查輸入並驗證輸出。',
+    scope: '預覽只涵蓋所選標準 EXIF 記錄，不代表全部個人資訊。XMP、IPTC、廠商私有資料、內嵌圖片與畫面內容仍需個別複查。',
+    size: '檔案大小保持不變：清空選定配置區域，不壓縮整理空間；這不是檔案壓縮工具。',
+    blocked: '目前選項無法產生副本。', next: '可調整類別，或檢查其他中繼資料來源。重新編碼是另行明確選擇的操作，可能改變影像。',
+    'read-failed': '預覽無法完整讀取檔案，請重新選擇檔案；未產生副本。', 'too-large': '檔案超過 30 MiB 預覽上限，或大小無效。',
+  },
+  ja: {
+    intro: '削除タスクでは、コピー作成前に選択した標準 EXIF レコードの削除可否を確認できます。対象なし・未対応の構造は作成前に表示します。他の出所のメタデータは別途確認が必要です。',
+    title: 'コピー作成前のプレビュー', checking: '現在のファイルと選択項目を確認中…', ready: '削除対象の EXIF レコード数',
+    records: 'ディレクトリとタグ番号を表示（値は含まない）', pending: '保存できるコピーはまだ作成していません。作成時に入力を再確認し、出力を検証します。',
+    scope: '対象は選択した標準 EXIF レコードのみで、すべての個人情報ではありません。XMP、IPTC、メーカー独自情報、埋め込み画像、画面内容は別に確認してください。',
+    size: 'ファイルサイズは変わりません。選択領域を消去しますが、配置は詰め直しません。容量圧縮ツールではありません。',
+    blocked: '現在の選択ではコピーを作成できません。', next: '項目を変更するか、他のメタデータの出所を確認してください。再エンコードは別途明示的に選択する操作で、画像が変わる場合があります。',
+    'read-failed': 'プレビューでファイル全体を読めませんでした。再選択してください。コピーは作成していません。', 'too-large': '30 MiB のプレビュー上限を超えたか、サイズが無効です。',
+  },
+};

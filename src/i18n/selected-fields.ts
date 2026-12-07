@@ -1,0 +1,38 @@
+export const selectedFieldsCopy = {
+  en: {
+    title: 'Export only fields you select', intro: 'Nothing is selected by default. Choose from the currently displayed fields; changing the search, category or file clears this selection. Nothing is uploaded or removed from the photo.',
+    all: 'Select displayed fields', clear: 'Clear field selection', choose: 'Include field', count: 'Selected / displayed fields', preview: 'Review selected raw values',
+    warning: 'Selected values and the download file name may still be private. A small selection is not anonymization or proof that other information is absent.',
+    json: 'Export selected fields (JSON)', csv: 'Export selected fields (text CSV)',
+    format: 'JSON keeps the selected reader-returned keys and values. CSV adds the visible text: prefix for spreadsheet text viewing; it is not a raw-value format. No unselected field or search text is included.',
+    full: 'The separate full-field JSON/CSV buttons below still export all returned merged fields, not this selection.',
+    failed: 'This selection could not be prepared. No download was offered. Select the current fields again.',
+  },
+  'zh-cn': {
+    title: '仅导出手动选择的字段', intro: '默认不选择任何项。只能从当前显示字段中选择；搜索、分类或文件改变后会清空选择。不上传或修改照片。',
+    all: '选择当前显示字段', clear: '清空字段选择', choose: '包含字段', count: '已选 / 当前显示字段', preview: '复查所选原始值',
+    warning: '所选值和下载文件名仍可能含隐私。少选字段不等于匿名，也不能证明其他信息不存在。',
+    json: '导出所选字段（JSON）', csv: '导出所选字段（表格文本 CSV）',
+    format: 'JSON 保留所选的读取器返回键和值；CSV 添加可见 text: 前缀供表格按文本查看，不是原值格式。不包含未选字段或搜索文本。',
+    full: '下方独立的全部字段 JSON/CSV 按钮仍导出全部已返回的合并字段，不受这里的选择限制。',
+    failed: '无法准备此选择，未提供下载。请重新选择当前字段。',
+  },
+  'zh-tw': {
+    title: '僅匯出手動選擇的欄位', intro: '預設不選擇任何項目。只能從目前顯示欄位中選擇；搜尋、分類或檔案改變後會清空選擇。不會上傳或修改照片。',
+    all: '選擇目前顯示欄位', clear: '清空欄位選擇', choose: '包含欄位', count: '已選 / 目前顯示欄位', preview: '複查所選原始值',
+    warning: '所選值與下載檔名仍可能含隱私。少選欄位不等於匿名，也不能證明其他資訊不存在。',
+    json: '匯出所選欄位（JSON）', csv: '匯出所選欄位（試算表文字 CSV）',
+    format: 'JSON 保留所選的讀取器傳回鍵與值；CSV 加入可見 text: 前綴供試算表按文字查看，不是原值格式。不包含未選欄位或搜尋文字。',
+    full: '下方獨立的全部欄位 JSON/CSV 按鈕仍匯出全部已傳回的合併欄位，不受此處選擇限制。',
+    failed: '無法準備此選擇，未提供下載。請重新選擇目前欄位。',
+  },
+  ja: {
+    title: '手動で選択した項目だけを出力', intro: '初期状態は未選択です。現在表示中の項目から選びます。検索・分類・ファイルを変更すると選択をクリアします。写真のアップロードや変更は行いません。',
+    all: '表示中の項目をすべて選択', clear: '項目の選択をクリア', choose: '出力に含める項目', count: '選択 / 表示中の項目', preview: '選択した元の値を確認',
+    warning: '選択値や保存ファイル名にも非公開情報が含まれる場合があります。少数の選択も匿名化や他の情報の不在を証明しません。',
+    json: '選択項目を出力（JSON）', csv: '選択項目を出力（表計算用テキスト CSV）',
+    format: 'JSON は選択した取得キーと値を保持します。CSV は表計算用に可視の text: 接頭辞を付けるため、生値形式ではありません。未選択項目や検索文字列は含みません。',
+    full: '下の独立した全項目 JSON/CSV ボタンは、ここでの選択に関係なく取得済み統合項目全体を出力します。',
+    failed: 'この選択を準備できず、保存を提供していません。現在の項目を選び直してください。',
+  },
+};

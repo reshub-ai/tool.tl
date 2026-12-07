@@ -1,0 +1,339 @@
+{
+  "site": {
+    "name": "ExifCheck",
+    "tagline": "Privacy-First EXIF Tools",
+    "description": "View readable photo metadata, create sharing copies, and edit supported JPEG EXIF fields for free. Selected image files are processed locally in your browser."
+  },
+  "nav": {
+    "home": "Home",
+    "tools": "Tools",
+    "blog": "Blog",
+    "about": "About",
+    "exifViewer": "EXIF Viewer",
+    "exifRemover": "EXIF Remover",
+    "exifEditor": "EXIF Editor",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "contact": "Contact",
+    "cookieConsent": {
+      "text": "This site uses cookies for analytics and ads. By continuing, you agree to our <a href=\"/{locale}/privacy-policy/\" class=\"underline\">Privacy Policy</a>.",
+      "accept": "Accept",
+      "decline": "Decline"
+    },
+    "sitemap": "Sitemap",
+    "language": "Language",
+    "resources": "Resources",
+    "legal": "Legal",
+    "breadcrumbHome": "Home",
+    "cameraGuides": "Camera EXIF Guides"
+  },
+  "hero": {
+    "title": "Check, Remove & Edit EXIF Data",
+    "subtitle": "Free tools with local image processing",
+    "description": "Photos may contain GPS location, camera details or timestamps. Inspect fields returned by the reader, re-encode a sharing copy or edit supported JPEG fields. These tools process selected image files locally in your browser without uploading them.",
+    "cta": "Get Started"
+  },
+  "home": {
+    "whyTitle": "Why EXIF Data Matters",
+    "whyDescription": "Photos may contain EXIF metadata such as GPS location, device details, dates or a creator's name. Which fields are present depends on the file and its export history. Review readable metadata and visible image content before sharing.",
+    "toolsTitle": "Our Privacy-First Tools",
+    "faqTitle": "Frequently Asked Questions"
+  },
+  "tools": {
+    "viewer": {
+      "title": "EXIF Viewer",
+      "description": "Inspect EXIF, GPS, IPTC, XMP and ICC fields returned by the reader. Coverage depends on the file format and metadata structure.",
+      "cta": "View EXIF Data"
+    },
+    "remover": {
+      "title": "EXIF Remover",
+      "description": "Create a re-encoded sharing copy in your browser, then recheck the downloaded file for metadata you do not want to share.",
+      "cta": "Remove EXIF Data"
+    },
+    "editor": {
+      "title": "EXIF Editor",
+      "description": "Edit specific EXIF fields - change dates, remove GPS, update copyright and author info.",
+      "cta": "Edit EXIF Data"
+    },
+    "relatedArticles": "Related Articles"
+  },
+  "privacy": {
+    "badge": "Selected images are processed locally in your browser",
+    "browserOnly": "Local browser image processing",
+    "noUpload": "No image uploads required",
+    "noStorage": "No server-side image storage",
+    "lastUpdated": "Last updated: January 1, 2025",
+    "overview": {
+      "title": "Overview",
+      "content": "ExifCheck.com (\"ExifCheck,\" \"we,\" \"us,\" or \"our\") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard information when you visit our website and use our tools."
+    },
+    "imageProcessing": {
+      "title": "Image Processing",
+      "content": "<strong>Your images are never uploaded to our servers.</strong> All image processing - including EXIF viewing, removal, and editing - happens entirely within your web browser using client-side JavaScript. We have zero access to your photos, their metadata, or any data derived from them."
+    },
+    "collection": {
+      "title": "Information We Collect",
+      "analytics": {
+        "title": "Analytics",
+        "content": "Google Analytics loads only after you choose Allow analytics. It may process page URLs, referral sources, device information and cookie identifiers, but we do not send photos or EXIF data. Use Analytics preferences at the bottom of the page to decline or withdraw consent. Your choice is stored on your device for up to 180 days. Advertising consent is managed separately through Google's consent message and its Privacy and cookie settings link where available. Cloudflare also provides hosting, security and browser-based traffic measurements."
+      },
+      "ads": {
+        "title": "Advertising",
+        "content": "We use Google AdSense to display advertisements. Google AdSense may use cookies and similar technologies to serve ads based on your prior visits. You can opt out of personalized advertising by visiting Google's Ads Settings."
+      }
+    },
+    "noCollect": {
+      "title": "Data We Do NOT Collect",
+      "items": [
+        "Your images or photos",
+        "EXIF metadata from your images",
+        "Personal information (name, email, address)",
+        "Account credentials (we have no user accounts)",
+        "Payment information"
+      ]
+    },
+    "thirdParty": {
+      "title": "Third-Party Services",
+      "items": [
+        "Google AdSense - for displaying advertisements",
+        "Cloudflare - for website hosting and CDN services"
+      ]
+    },
+    "changes": {
+      "title": "Changes to This Policy",
+      "content": "We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the \"Last updated\" date."
+    },
+    "contact": {
+      "title": "Contact",
+      "content": "If you have questions about this Privacy Policy, please contact us through our contact page."
+    },
+    "pageDescription": "ExifCheck privacy policy. Learn how we protect your data - all image processing happens 100% in your browser with zero server uploads."
+  },
+  "dropzone": {
+    "title": "Drop your images here",
+    "subtitle": "or click to browse",
+    "formats": "Select JPEG, PNG, HEIC, TIFF or WebP; readable metadata depends on reader support",
+    "formatsJpeg": "EXIF editing supports JPEG files only",
+    "privacy": "Selected image files are processed locally in your browser without uploading them"
+  },
+  "viewer": {
+    "pageTitle": "EXIF Viewer - Check Photo GPS, Camera and Dates",
+    "pageDescription": "Check readable EXIF, GPS and XMP fields, or compare an original with a sharing copy. Runs in your browser without uploading the selected photos.",
+    "tabs": {
+      "camera": "Camera",
+      "gps": "GPS / Location",
+      "shooting": "Shooting Parameters",
+      "datetime": "Date & Time",
+      "software": "Software",
+      "iptc": "IPTC",
+      "xmp": "XMP",
+      "icc": "ICC Profile",
+      "thumbnail": "Thumbnail",
+      "all": "All Data"
+    },
+    "gpsWarning": "Privacy Warning",
+    "gpsWarningText": "This image contains GPS location data. Consider removing it before sharing.",
+    "exportJson": "Export JSON",
+    "exportCsv": "Export CSV",
+    "noData": "This reader returned no metadata. This does not prove the file contains none.",
+    "noCategory": "This reader returned no fields for this category.",
+    "tagsFound": "{count} tags found",
+    "gpsData": "GPS Data",
+    "processing": "Processing images...",
+    "clearAll": "Clear All",
+    "addMore": "+ Add More",
+    "appName": "ExifCheck EXIF Viewer"
+  },
+  "remover": {
+    "pageTitle": "EXIF Remover - Clean and Recheck a Photo Copy",
+    "pageDescription": "Create a re-encoded JPEG, PNG or WebP copy in your browser, then recheck readable GPS and other metadata before sharing. Keep the original.",
+    "qualityLabel": "JPEG Quality",
+    "preserveOrientation": "Preserve orientation (apply rotation before stripping)",
+    "removeAll": "Process Images",
+    "processing": "Processing...",
+    "downloadAll": "Download All as ZIP",
+    "download": "Download",
+    "summary": "Rechecked {images} image(s): {count} original fields no longer returned by this reader",
+    "before": "Before",
+    "after": "After",
+    "tags": "tags",
+    "tagsRemoved": "{count} original fields no longer returned",
+    "clearAll": "Clear All",
+    "addMore": "+ Add More",
+    "pending": "Pending",
+    "error": "Error",
+    "appName": "ExifCheck EXIF Remover"
+  },
+  "editor": {
+    "pageTitle": "EXIF Editor - Edit Photo Metadata",
+    "pageDescription": "Edit supported EXIF fields in JPEG photos, including dates, GPS coordinates, author and copyright. Files are processed locally in your browser; recheck the download.",
+    "fields": {
+      "datetime": "Date/Time",
+      "make": "Camera Make",
+      "model": "Camera Model",
+      "gpsLat": "GPS Latitude",
+      "gpsLng": "GPS Longitude",
+      "description": "Description",
+      "artist": "Author/Artist",
+      "copyright": "Copyright"
+    },
+    "removeGps": "Remove GPS Only",
+    "applyChanges": "Apply Changes",
+    "applying": "Applying...",
+    "download": "Download Modified Image",
+    "preview": "Preview Changes",
+    "original": "Original",
+    "modified": "Modified",
+    "jpegOnly": "EXIF editing is currently supported for JPEG files only. Please upload a JPEG image.",
+    "tryAnother": "Try Another Image",
+    "clear": "Clear",
+    "success": "Changes applied successfully. Click \"Download Modified Image\" to save.",
+    "reading": "Reading EXIF data...",
+    "noField": "No {field} data",
+    "appName": "ExifCheck EXIF Editor"
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "Learn about EXIF metadata, photo privacy best practices, and digital photography tips to protect your personal information online.",
+    "readMore": "Read more",
+    "publishedOn": "Published on",
+    "updatedOn": "Updated on",
+    "byAuthor": "by",
+    "relatedPosts": "Related Posts",
+    "tableOfContents": "Table of Contents",
+    "newer": "Newer Posts",
+    "older": "Older Posts",
+    "page": "Page",
+    "pageTitle": "EXIF Data & Photo Privacy Blog"
+  },
+  "about": {
+    "title": "About ExifCheck",
+    "mission": "ExifCheck makes photo privacy simple and accessible. Free browser-based tools to view, remove, and edit EXIF metadata - your files never leave your device.",
+    "whyTitle": "Why We Built ExifCheck",
+    "whyContent": "Photos can contain GPS coordinates, device details, dates and other metadata, but not every file has these fields. ExifCheck provides free tools to inspect what its reader can return and prepare sharing copies. Review the final file and visible content before publishing.",
+    "privacyTitle": "Our Privacy Promise",
+    "privacyContent": "The current image tools use JavaScript to process selected files locally in your browser without uploading those images. Local image processing is not a guarantee of anonymity or complete metadata detection. Website analytics and advertising are separate; see the Privacy Policy for details.",
+    "toolsTitle": "Our Tools",
+    "contactTitle": "Get in Touch",
+    "contactDescription": "Have questions, feedback, or suggestions? We'd love to hear from you."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "description": "Have questions about EXIF data or photo privacy? Get in touch with the ExifCheck team - we'd love to hear your feedback and suggestions.",
+    "name": "Your Name",
+    "email": "Your Email",
+    "message": "Message",
+    "send": "Send Message"
+  },
+  "footer": {
+    "copyright": "© {year} ExifCheck.com. All rights reserved.",
+    "madeWith": "Made with privacy in mind.",
+    "termsOfService": "Terms of Service",
+    "friendlyLinks": "Friendly Links"
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "lastUpdated": "Last updated: March 9, 2026",
+    "acceptance": {
+      "title": "1. Acceptance of Terms",
+      "content": "By accessing and using ExifCheck.com (\"ExifCheck,\" \"we,\" \"us,\" or \"our\"), you agree to be bound by these Terms of Service and all applicable laws and regulations."
+    },
+    "useLicense": {
+      "title": "2. Use License",
+      "content": "ExifCheck provides free, browser-based tools for personal, non-commercial use. You may not use our services for any illegal purposes or to infringe upon the rights of others."
+    },
+    "disclaimer": {
+      "title": "3. Disclaimer",
+      "content": "Our tools are provided \"as is.\" While we strive for accuracy, ExifCheck makes no warranties regarding the reliability or accuracy of the metadata processing. All processing happens locally in your browser; we do not store or verify your data."
+    },
+    "limitations": {
+      "title": "4. Limitations",
+      "content": "In no event shall ExifCheck be liable for any damages arising out of the use or inability to use our tools, even if we have been notified of the possibility of such damage."
+    },
+    "termination": {
+      "title": "5. Termination",
+      "content": "We reserve the right to modify or discontinue our services at any time without notice."
+    },
+    "contact": {
+      "prefix": "If you have questions about these Terms of Service, please contact us through our ",
+      "linkText": "contact page",
+      "title": "Contact"
+    },
+    "pageDescription": "ExifCheck Terms of Service. Read the terms and conditions for using our free browser-based EXIF metadata tools."
+  },
+  "faq": [
+    {
+      "question": "What is EXIF data?",
+      "answer": "EXIF (Exchangeable Image File Format) data is metadata embedded in photos by cameras and smartphones. It can include camera settings, GPS coordinates, timestamps, device information, and more."
+    },
+    {
+      "question": "Is my data safe with ExifCheck?",
+      "answer": "The image tools process selected files locally in your browser using JavaScript, without uploading those images. This does not guarantee anonymity or that every metadata field is detected. Check the final file before sharing."
+    },
+    {
+      "question": "What image formats are supported?",
+      "answer": "The viewer accepts JPEG, PNG, HEIC, TIFF and WebP selections, but the current reader supports metadata parsing in JPEG, PNG, HEIC and TIFF, not WebP. Readable fields vary by format and file structure; a preview may also depend on browser decoding. The remover accepts JPEG, PNG and WebP, but both browser decoding and metadata rereading must succeed. The editor supports JPEG files only. These input lists are not a claim that every format or file has been tested."
+    },
+    {
+      "question": "Can I process multiple images at once?",
+      "answer": "The viewer and remover accept multiple images. The editor works on one JPEG at a time; download your changes before opening another file."
+    },
+    {
+      "question": "Why should I remove EXIF data from my photos?",
+      "answer": "Photos may contain GPS coordinates, device identifiers or timestamps that you do not want to share. Removing readable sensitive fields can reduce disclosure, but it does not hide visible image content or replace checking the final file."
+    },
+    {
+      "question": "Does removing EXIF data affect image quality?",
+      "answer": "The remover creates a new image. JPEG and WebP are re-encoded, so even 100% quality is not lossless. PNG keeps transparency. Keep the original, compare the downloaded copy, and check its metadata before sharing."
+    }
+  ],
+  "cameraGuides": {
+    "index": {
+      "heading": "Camera EXIF Guides",
+      "description": "Browse EXIF field checklists by brand and model, then open the right tool to inspect or remove metadata.",
+      "badge": "Guide Directory",
+      "total": "Total guides",
+      "mirrorless": "Mirrorless cameras",
+      "phones": "Phones",
+      "jumpTitle": "Jump by Brand",
+      "jumpText": "Use these anchors to jump to the camera brand or phone family you want.",
+      "openViewer": "Open EXIF Viewer",
+      "models": "guides available.",
+      "model": "guide available.",
+      "openGuide": "Open guide",
+      "fieldSuffix": "fields",
+      "cardText": "Check the most useful {fields}, then review the full field checklist for original files."
+    },
+    "detail": {
+      "guideSuffix": "EXIF Data Guide",
+      "description": "A practical field-by-field EXIF checklist for {model} originals.",
+      "bestFields": "Best EXIF fields to check on {model}",
+      "fileTitle": "Best file type to inspect",
+      "privacyTitle": "Privacy reminder",
+      "actionsTitle": "Related Actions",
+      "openViewer": "Check {model} in EXIF Viewer",
+      "removeMeta": "Remove metadata if you do not need it",
+      "browseMore": "Browse more camera guides",
+      "openTool": "Open the EXIF Viewer",
+      "basics": "Read the EXIF basics",
+      "field": "Field",
+      "why": "Why it matters",
+      "summary": "When checking {model}, start with {focus}. Metadata alone cannot establish whether a file is an untouched original.",
+      "fallback": "Whether this field survives often depends on the model and export workflow.",
+      "focus": {
+        "lens": "lens metadata and shooting settings",
+        "shutter": "hidden count-related metadata",
+        "gps": "GPS and location metadata",
+        "core": "core shooting metadata"
+      },
+      "bestFile": {
+        "phone": "Use the untouched original photo rather than a file exported through chat or another app.",
+        "camera": "The most reliable input is an untouched original JPEG copied directly from the camera or card."
+      },
+      "privacy": {
+        "phone": "Phone photos are more likely to retain GPS data, so check location fields before sharing.",
+        "camera": "Even dedicated cameras can leave timestamps, gear details, and software traces in the file, so review them before publishing."
+      }
+    }
+  }
+}

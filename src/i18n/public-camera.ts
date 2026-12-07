@@ -1,0 +1,38 @@
+export const publicCameraCopy = {
+  en: {
+    title: 'Try a licensed camera sample', intro: 'Load a public example directly into this viewer. Nothing downloads until you click Load; existing files stay in this page. No photo upload.',
+    scope: 'Metadata-reduced, primary-image-only derivatives, not unchanged camera originals. Original-file results, editing refusals and licenses are in the linked report. These copies do not demonstrate shutter-count decoding or original-file compatibility.',
+    action: 'Load and inspect sample', loading: 'Downloading, verifying SHA-256 and reading…', cancel: 'Cancel sample loading', cancelled: 'Sample loading cancelled. Existing files were kept.',
+    loaded: 'Verified public sample loaded. Existing files were kept.', existing: 'Selected the already loaded sample; no repeat download.', credit: 'Photo credit', report: 'Source, license and test report',
+    current: 'Public sample: metadata-reduced derivative. Its input hash was verified when loaded.', changed: 'Derived from this public sample. The current output has changed; the input hash is not a hash of this output.',
+    next: 'Inspect the camera and exposure fields, then open the sharing checklist. Attribution and copyright are still readable by design; no GPS returned is not a privacy certificate.',
+    errors: { 'sample-id': 'This sample is not in the fixed public catalog.', 'sample-http': 'The public sample could not be downloaded. Existing files were kept.', 'sample-integrity': 'Sample size or SHA-256 did not match. It was not added.', 'sample-reading': 'The sample reading did not match its reference. It was not added.', 'sample-crypto': 'SHA-256 is unavailable. Use a supported browser over HTTPS.', failed: 'Sample loading did not finish. It was not added.' },
+  },
+  'zh-cn': {
+    title: '试用获授权的相机样本', intro: '将公开示例直接加入查看器。只有点击加载后才下载，已有文件保留在本页，不上传照片。',
+    scope: '这是元数据精简、仅保留主图的衍生副本，不是未修改的相机原片。来源原文件结果、编辑拒绝和许可见报告；不能用这些副本证明快门计数解码或原文件兼容性。',
+    action: '加载样本并检查', loading: '正在下载、核对 SHA-256 并读取…', cancel: '取消加载样本', cancelled: '已取消加载样本，已有文件保持不变。',
+    loaded: '已校验并加载公开样本，已有文件保持不变。', existing: '已选中载入过的样本，没有重复下载。', credit: '照片署名', report: '来源、许可与测试报告',
+    current: '公开样本：精简元数据衍生副本，已在加载时核对输入哈希。', changed: '当前文件源自此公开样本，但输出已改变；输入哈希不代表当前输出的哈希。',
+    next: '先查看机型和曝光字段，再看分享前复查清单。样本特意保留署名和版权，未返回 GPS 不等于隐私认证。',
+    errors: { 'sample-id': '此样本不在固定公开清单中。', 'sample-http': '无法下载公开样本，已有文件保持不变。', 'sample-integrity': '样本大小或 SHA-256 不匹配，未加入工作区。', 'sample-reading': '样本读取结果与参考不一致，未加入工作区。', 'sample-crypto': '当前环境无法核对 SHA-256，请使用支持的浏览器并通过 HTTPS 访问。', failed: '样本加载未完成，未加入工作区。' },
+  },
+  'zh-tw': {
+    title: '試用獲授權的相機樣本', intro: '將公開範例直接加入檢視器。僅點擊載入後才下載，已有檔案保留於本頁，不上傳照片。',
+    scope: '這是精簡中繼資料、僅保留主圖的衍生副本，不是未修改的相機原片。來源原檔結果、編輯拒絕與授權見報告；不能用這些副本證明快門計數解碼或原檔相容性。',
+    action: '載入樣本並檢查', loading: '正在下載、核對 SHA-256 並讀取…', cancel: '取消載入樣本', cancelled: '已取消載入樣本，已有檔案保持不變。',
+    loaded: '已校驗並載入公開樣本，已有檔案保持不變。', existing: '已選中載入過的樣本，沒有重複下載。', credit: '照片署名', report: '來源、授權與測試報告',
+    current: '公開樣本：精簡中繼資料衍生副本，已在載入時核對輸入雜湊。', changed: '目前檔案源自此公開樣本，但輸出已改變；輸入雜湊不代表目前輸出的雜湊。',
+    next: '先查看機型與曝光欄位，再看分享前複查清單。樣本特意保留署名與版權，未傳回 GPS 不等於隱私認證。',
+    errors: { 'sample-id': '此樣本不在固定公開清單中。', 'sample-http': '無法下載公開樣本，已有檔案保持不變。', 'sample-integrity': '樣本大小或 SHA-256 不符，未加入工作區。', 'sample-reading': '樣本讀取結果與參考不符，未加入工作區。', 'sample-crypto': '目前環境無法核對 SHA-256，請使用支援的瀏覽器並透過 HTTPS 存取。', failed: '樣本載入未完成，未加入工作區。' },
+  },
+  ja: {
+    title: '許諾付きカメラ作例を試す', intro: '公開作例を直接ビューアーに追加します。読み込みをクリックするまでダウンロードせず、既存ファイルを保持します。写真はアップロードしません。',
+    scope: 'メタデータを減らした主画像のみの派生コピーで、未変更のカメラ原本ではありません。原本の結果、編集拒否、ライセンスは報告を参照してください。このコピーは回数の解読や原本の対応を証明しません。',
+    action: '作例を読み込んで確認', loading: 'ダウンロード、SHA-256 の照合と読み取り中…', cancel: '作例の読み込みをキャンセル', cancelled: '作例の読み込みをキャンセルしました。既存ファイルは保持しました。',
+    loaded: '検証した公開作例を追加しました。既存ファイルは保持しました。', existing: '読み込み済みの作例を選択しました。再ダウンロードはしていません。', credit: '写真のクレジット', report: '出所・ライセンス・検証報告',
+    current: '公開作例：メタデータ削減コピー。入力のハッシュは読み込み時に照合しました。', changed: 'この公開作例から作成した出力です。入力ハッシュは変更後の出力のハッシュではありません。',
+    next: 'カメラと露出の項目を確認し、共有前のリストを参照してください。作者名と著作権は意図して保持しています。GPS が取得できないことはプライバシー認証ではありません。',
+    errors: { 'sample-id': '固定の公開一覧にない作例です。', 'sample-http': '公開作例を取得できません。既存ファイルは保持しました。', 'sample-integrity': '作例のサイズか SHA-256 が一致せず、追加していません。', 'sample-reading': '参照読み取りと一致せず、追加していません。', 'sample-crypto': 'SHA-256 を利用できません。対応ブラウザで HTTPS に接続してください。', failed: '作例の読み込みを完了できず、追加していません。' },
+  },
+};

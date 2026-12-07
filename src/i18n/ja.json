@@ -1,0 +1,339 @@
+{
+  "site": {
+    "name": "ExifCheck",
+    "tagline": "プライバシー重視のEXIFツール",
+    "description": "読み取れる写真メタデータの確認、共有用コピーの作成、対応する JPEG の EXIF 項目の編集ができる無料ツールです。選択した画像はブラウザ内で処理します。"
+  },
+  "nav": {
+    "home": "ホーム",
+    "tools": "ツール",
+    "blog": "ブログ",
+    "about": "このサイトについて",
+    "exifViewer": "EXIF閲覧",
+    "exifRemover": "EXIF削除",
+    "exifEditor": "EXIF編集",
+    "privacyPolicy": "プライバシーポリシー",
+    "termsOfService": "利用規約",
+    "contact": "お問い合わせ",
+    "cookieConsent": {
+      "text": "当サイトでは、利便性向上や広告配信のためにCookieを使用しています。続行することで、当サイトの<a href=\"/{locale}/privacy-policy/\" class=\"underline\">プライバシーポリシー</a>に同意したものとみなされます。",
+      "accept": "同意する",
+      "decline": "拒否する"
+    },
+    "sitemap": "サイトマップ",
+    "language": "言語",
+    "resources": "リソース",
+    "legal": "リーガル",
+    "breadcrumbHome": "ホーム",
+    "cameraGuides": "カメラ EXIF ガイド"
+  },
+  "hero": {
+    "title": "EXIFデータの確認・削除・編集",
+    "subtitle": "画像をブラウザ内で処理する無料ツール",
+    "description": "写真には GPS 位置情報、カメラ情報、撮影日時などが含まれる場合があります。読み取り結果の確認、共有用画像の再エンコード、対応する JPEG 項目の編集ができます。選択した画像ファイルはアップロードせず、ブラウザ内で処理します。",
+    "cta": "今すぐ始める"
+  },
+  "home": {
+    "whyTitle": "なぜEXIFデータが重要なのか",
+    "whyDescription": "写真には、GPS 位置情報、機種、日時、作者名などの EXIF メタデータが含まれる場合があります。項目の有無はファイルや書き出し履歴によって異なります。共有前に、読み取れるメタデータと画像に写った内容を確認しましょう。",
+    "toolsTitle": "プライバシー重視のツール",
+    "faqTitle": "よくある質問"
+  },
+  "tools": {
+    "viewer": {
+      "title": "EXIF閲覧",
+      "description": "読み取りツールが返す EXIF、GPS、IPTC、XMP、ICC の項目を確認します。対応範囲はファイル形式やメタデータの構造によって異なります。",
+      "cta": "EXIFデータを見る"
+    },
+    "remover": {
+      "title": "EXIF削除",
+      "description": "ブラウザ内で再エンコードした共有用コピーを作成し、ダウンロードした画像に公開したくないメタデータがないか再確認します。",
+      "cta": "EXIFデータを削除する"
+    },
+    "editor": {
+      "title": "EXIF編集",
+      "description": "特定のEXIFフィールドを編集 — 日時の変更、GPSの削除、著作権や撮影者情報の更新など。",
+      "cta": "EXIFデータを編集する"
+    },
+    "relatedArticles": "関連記事"
+  },
+  "privacy": {
+    "badge": "選択した画像はブラウザ内で処理します",
+    "browserOnly": "ブラウザ内での画像処理",
+    "noUpload": "画像のアップロード不要",
+    "noStorage": "サーバーへの画像保存なし",
+    "lastUpdated": "最終更新日：2025年1月1日",
+    "overview": {
+      "title": "概要",
+      "content": "ExifCheck.com（以下「ExifCheck」、「当サイト」または「私たち」）は、お客様のプライバシー保護に努めています。本プライバシーポリシーは、お客様が当サイトを訪問し、当サイトのツールを利用する際に、私たちがどのように情報を収集、使用、および保護するかを説明するものです。"
+    },
+    "imageProcessing": {
+      "title": "画像処理",
+      "content": "お客様の画像が私たちのサーバーにアップロードされることはありません。EXIFの閲覧、削除、編集を含むすべての画像処理は、クライアントサイドのJavaScriptを使用して、お客様のウェブブラウザ内で完結します。私たちは、お客様の写真、そのメタデータ、またはそこから派生したデータに一切アクセスすることはできません。"
+    },
+    "collection": {
+      "title": "収集する情報",
+      "analytics": {
+        "title": "アナリティクス",
+        "content": "Google Analytics は「解析を許可」を選択した場合のみ読み込まれます。ページ URL、参照元、端末情報、Cookie 識別子を処理する場合がありますが、写真や EXIF データは送信しません。ページ下部の「アクセス解析の設定」で拒否や同意の撤回ができます。選択は端末に最大 180 日間保存します。広告の同意は Google の同意メッセージと対象地域のプライバシー設定リンクで別途管理されます。Cloudflare はホスティング、セキュリティ、ブラウザによるトラフィック計測も提供します。"
+      },
+      "ads": {
+        "title": "広告",
+        "content": "私たちはGoogle AdSenseを使用して広告を表示しています。Google AdSenseは、お客様の過去の訪問に基づいて広告を配信するために、Cookieおよび同様の技術を使用する場合があります。お客様は、Googleの広告設定にアクセスして、パーソナライズ広告を無効にすることができます。"
+      }
+    },
+    "noCollect": {
+      "title": "収集しないデータ",
+      "items": [
+        "お客様の画像または写真",
+        "画像に含まれるEXIFメタデータ",
+        "個人情報（氏名、メールアドレス、住所）",
+        "アカウント情報（当サイトにユーザーアカウントはありません）",
+        "お支払い情報"
+      ]
+    },
+    "thirdParty": {
+      "title": "サードパーティサービス",
+      "items": [
+        "Google AdSense — 広告表示のため",
+        "Cloudflare — ウェブサイトのホスティングおよびCDNサービスのため"
+      ]
+    },
+    "changes": {
+      "title": "ポリシーの変更",
+      "content": "私たちは、本プライバシーポリシーを随時更新する場合があります。変更があった場合は、このページに新しいプライバシーポリシーを掲載し、「最終更新日」を更新することで通知いたします。"
+    },
+    "contact": {
+      "title": "お問い合わせ",
+      "content": "本プライバシーポリシーに関するご質問がある場合は、お問い合わせページからご連絡ください。"
+    },
+    "pageDescription": "ExifCheckのプライバシーポリシー。すべての画像処理はブラウザ上で100%完結し、サーバーへのアップロードは一切ありません。"
+  },
+  "dropzone": {
+    "title": "ここに画像をドロップ",
+    "subtitle": "またはクリックしてファイルを選択",
+    "formats": "選択可能：JPEG、PNG、HEIC、TIFF、WebP。メタデータの読み取りは対応範囲によります",
+    "formatsJpeg": "EXIF編集はJPEGファイルのみ対応",
+    "privacy": "選択した画像ファイルはアップロードせず、ブラウザ内で処理します"
+  },
+  "viewer": {
+    "pageTitle": "EXIF ビューア：写真の GPS・カメラ・撮影日時を確認",
+    "pageDescription": "読み取れる EXIF、GPS、XMP を確認し、元画像と共有用コピーを比較できます。選んだ写真はアップロードせず、ブラウザ内で処理します。",
+    "tabs": {
+      "camera": "カメラ",
+      "gps": "GPS / 位置情報",
+      "shooting": "撮影パラメータ",
+      "datetime": "日付と時刻",
+      "software": "ソフトウェア",
+      "iptc": "IPTC",
+      "xmp": "XMP",
+      "icc": "ICCプロファイル",
+      "thumbnail": "サムネイル",
+      "all": "すべてのデータ"
+    },
+    "gpsWarning": "プライバシーに関する警告",
+    "gpsWarningText": "この画像にはGPS位置情報が含まれています。共有前に削除することをおすすめします。",
+    "exportJson": "JSON形式で書き出し",
+    "exportCsv": "CSV形式で書き出し",
+    "noData": "この読み取りではメタデータが取得されませんでした。ファイル内に存在しない証明ではありません。",
+    "noCategory": "このカテゴリで読み取れた項目はありません。",
+    "tagsFound": "{count}件のタグが見つかりました",
+    "gpsData": "GPSデータ",
+    "processing": "画像を処理中...",
+    "clearAll": "すべてクリア",
+    "addMore": "+ 追加",
+    "appName": "ExifCheck EXIF閲覧"
+  },
+  "remover": {
+    "pageTitle": "EXIF 削除：共有用コピーを作成して再確認",
+    "pageDescription": "JPEG・PNG・WebP をブラウザ内で再エンコードし、共有前に読み取れる GPS やその他のメタデータを再確認します。元画像は残してください。",
+    "qualityLabel": "JPEG品質",
+    "preserveOrientation": "向きを維持する（除去前に回転を適用）",
+    "removeAll": "画像を処理",
+    "processing": "処理中...",
+    "downloadAll": "すべてZIPでダウンロード",
+    "download": "ダウンロード",
+    "summary": "{images}枚を再確認：元の{count}項目がこの読み取りでは取得されなくなりました",
+    "before": "処理前",
+    "after": "処理後",
+    "tags": "タグ",
+    "tagsRemoved": "元の{count}項目は再読み取りで取得なし",
+    "clearAll": "すべてクリア",
+    "addMore": "+ 追加",
+    "pending": "待機中",
+    "error": "エラー",
+    "appName": "ExifCheck EXIF削除"
+  },
+  "editor": {
+    "pageTitle": "EXIF編集 — 写真のメタデータを編集",
+    "pageDescription": "JPEG 写真の対応する EXIF 項目を編集します。日時、GPS 座標、作者、著作権などをブラウザ内で処理し、ダウンロード後に再確認してください。",
+    "fields": {
+      "datetime": "日時",
+      "make": "カメラメーカー",
+      "model": "カメラモデル",
+      "gpsLat": "GPS緯度",
+      "gpsLng": "GPS経度",
+      "description": "説明",
+      "artist": "撮影者",
+      "copyright": "著作権"
+    },
+    "removeGps": "GPSのみ削除",
+    "applyChanges": "変更を適用",
+    "applying": "適用中...",
+    "download": "編集済み画像をダウンロード",
+    "preview": "変更をプレビュー",
+    "original": "元の画像",
+    "modified": "変更後",
+    "jpegOnly": "EXIF編集は現在JPEGファイルのみ対応しています。JPEGファイルをアップロードしてください。",
+    "tryAnother": "別の画像を試す",
+    "clear": "クリア",
+    "success": "変更が正常に適用されました。「編集済み画像をダウンロード」をクリックして保存してください。",
+    "reading": "EXIFデータを読み込み中...",
+    "noField": "{field}のデータがありません",
+    "appName": "ExifCheck EXIF編集"
+  },
+  "blog": {
+    "title": "ブログ",
+    "description": "EXIFメタデータ、写真のプライバシー保護のベストプラクティス、個人情報を守るデジタル写真のコツを学びましょう。",
+    "readMore": "続きを読む",
+    "publishedOn": "公開日",
+    "updatedOn": "更新日",
+    "byAuthor": "著者：",
+    "relatedPosts": "関連記事",
+    "tableOfContents": "目次",
+    "newer": "新しい記事",
+    "older": "過去の記事",
+    "page": "ページ",
+    "pageTitle": "EXIFデータと写真プライバシーブログ"
+  },
+  "about": {
+    "title": "ExifCheckについて",
+    "mission": "私たちの使命は、誰もが手軽に写真のプライバシーを守れるようにすることです。ExifCheckは、EXIFメタデータの閲覧・削除・編集ができる無料のブラウザベースツールを提供しています。ファイルがサーバーにアップロードされることは一切ありません。",
+    "whyTitle": "ExifCheckを作った理由",
+    "whyContent": "写真には GPS 座標、機種、日時などのメタデータが含まれる場合がありますが、すべてのファイルにあるわけではありません。ExifCheck は、読み取り可能な項目の確認と共有用コピーの作成を支援する無料ツールです。公開前に最終ファイルと画像の内容を確認してください。",
+    "privacyTitle": "プライバシーへの約束",
+    "privacyContent": "現在の画像ツールは JavaScript を使用し、選択したファイルをアップロードせずブラウザ内で処理します。ローカル処理は匿名性やメタデータの完全な検出を保証するものではありません。サイトのアクセス解析や広告は別の仕組みです。詳細はプライバシーポリシーをご覧ください。",
+    "toolsTitle": "ツール一覧",
+    "contactTitle": "お問い合わせ",
+    "contactDescription": "ご質問、ご意見、ご提案がございましたら、お気軽にご連絡ください。"
+  },
+  "contact": {
+    "title": "お問い合わせ",
+    "description": "EXIFデータや写真のプライバシーについてご質問がありますか？ExifCheckチームにお気軽にお問い合わせください。",
+    "name": "お名前",
+    "email": "メールアドレス",
+    "message": "メッセージ",
+    "send": "送信"
+  },
+  "footer": {
+    "copyright": "© {year} ExifCheck.com. All rights reserved.",
+    "madeWith": "プライバシーを大切に作りました。",
+    "termsOfService": "利用規約",
+    "friendlyLinks": "リンク集"
+  },
+  "terms": {
+    "title": "利用規約",
+    "lastUpdated": "最終更新日：2026年3月9日",
+    "acceptance": {
+      "title": "1. 規約への同意",
+      "content": "ExifCheck.com（以下「ExifCheck」または「当サイト」）にアクセスし利用することで、利用者は本利用規約および適用されるすべての法令を遵守することに同意したものとみなされます。"
+    },
+    "useLicense": {
+      "title": "2. 利用ライセンス",
+      "content": "ExifCheckは、個人の非営利目的に対して無料でブラウザベースのツールを提供します。違法な目的や他者の権利を侵害する形での利用は禁止されています。"
+    },
+    "disclaimer": {
+      "title": "3. 免責事項",
+      "content": "当サイトのツールは「現状有姿」で提供されます。正確性には努めておりますが、メタデータ処理の信頼性や正確性について、ExifCheckはいかなる保証も行いません。すべての処理はブラウザ内でローカルに行われ、当サイトがデータを保存または検証することはありません。"
+    },
+    "limitations": {
+      "title": "4. 制限事項",
+      "content": "いかなる場合においても、ExifCheckは、当サイトのツールの利用または利用不能から生じるいかなる損害についても責任を負いません。たとえ損害の可能性について通知を受けていた場合でも同様です。"
+    },
+    "termination": {
+      "title": "5. 終了",
+      "content": "当サイトは、事前の通知なしにいつでもサービスを修正または停止する権利を留保します。"
+    },
+    "contact": {
+      "prefix": "本利用規約に関するご質問がある場合は、",
+      "linkText": "お問い合わせページからご連絡ください",
+      "title": "お問い合わせ"
+    },
+    "pageDescription": "ExifCheckの利用規約。無料のブラウザベースEXIFメタデータツールの利用条件をご確認ください。"
+  },
+  "faq": [
+    {
+      "question": "EXIFデータとは何ですか？",
+      "answer": "EXIF（Exchangeable Image File Format）データとは、カメラやスマートフォンが写真に埋め込むメタデータです。カメラの設定、GPS座標、撮影日時、デバイス情報などが含まれることがあります。"
+    },
+    {
+      "question": "ExifCheckでデータは安全に扱われますか？",
+      "answer": "画像ツールは JavaScript を使用し、選択した画像をアップロードせずブラウザ内で処理します。ただし、匿名性やすべてのメタデータの検出を保証するものではありません。共有前に最終ファイルを確認してください。"
+    },
+    {
+      "question": "どの画像形式に対応していますか？",
+      "answer": "ビューアでは JPEG、PNG、HEIC、TIFF、WebP を選択できますが、現在の読み取りツールがメタデータ解析に対応するのは JPEG、PNG、HEIC、TIFF で、WebP は未対応です。読み取れる項目は形式や構造により異なり、プレビュー表示にはブラウザのデコード対応も関係します。削除ツールは JPEG、PNG、WebP を受け付けますが、デコードとメタデータの再読み取りの両方が成功する必要があります。編集は JPEG のみ対応です。これらは、すべての形式やファイルを実測済みという意味ではありません。"
+    },
+    {
+      "question": "複数の画像を一度に処理できますか？",
+      "answer": "ビューアと削除ツールは複数の画像に対応しています。編集ツールは JPEG を一度に1枚処理します。別の画像を開く前に編集済みファイルをダウンロードしてください。"
+    },
+    {
+      "question": "なぜ写真からEXIFデータを削除すべきなのですか？",
+      "answer": "写真には公開したくない GPS 座標、端末の識別情報、日時などが含まれる場合があります。読み取れる機密項目を削除すると情報露出を減らせますが、画像内の内容は隠せません。最終ファイルの確認も必要です。"
+    },
+    {
+      "question": "EXIFデータを削除すると画質に影響しますか？",
+      "answer": "削除ツールは新しい画像を生成します。JPEG と WebP は再エンコードされ、品質100%でも無損失ではありません。PNG は透明度を保持します。元画像を保管し、ダウンロードした画像とメタデータを確認してから共有してください。"
+    }
+  ],
+  "cameraGuides": {
+    "index": {
+      "heading": "カメラ EXIF ガイド",
+      "description": "ブランドや機種ごとに EXIF 項目を整理し、確認や削除に使うツールへすぐ移動できます。",
+      "badge": "ガイド一覧",
+      "total": "ガイド総数",
+      "mirrorless": "ミラーレス",
+      "phones": "スマートフォン",
+      "jumpTitle": "ブランド別に移動",
+      "jumpText": "下のブランドリンクから、見たいカメラやスマホ系列へすぐ移動できます。",
+      "openViewer": "EXIF Viewer を開く",
+      "models": "件のガイドを掲載中。",
+      "model": "件のガイドを掲載中。",
+      "openGuide": "ガイドを見る",
+      "fieldSuffix": "項目",
+      "cardText": "{fields} を優先して確認し、その後に完全な EXIF チェックリストを見てください。"
+    },
+    "detail": {
+      "guideSuffix": "の EXIF データ確認ガイド",
+      "description": "{model} の写真で確認したい EXIF 項目、元画像の見どころ、プライバシー確認ポイントをまとめています。",
+      "bestFields": "{model} でまず見るべき EXIF 項目",
+      "fileTitle": "元ファイルの選び方",
+      "privacyTitle": "プライバシー確認",
+      "actionsTitle": "関連アクション",
+      "openViewer": "{model} を EXIF Viewer で確認",
+      "removeMeta": "不要ならメタデータを削除",
+      "browseMore": "他の機種ガイドを見る",
+      "openTool": "EXIF Viewer を開く",
+      "basics": "EXIF の基本を読む",
+      "field": "項目",
+      "why": "確認ポイント",
+      "summary": "{model} では、まず {focus} を確認しましょう。メタデータだけで、ファイルが未編集の原本かどうかを証明することはできません。",
+      "fallback": "この項目は機種や書き出し方法によって残り方が変わります。",
+      "focus": {
+        "lens": "レンズ情報と撮影設定",
+        "shutter": "隠れたカウント系メタデータ",
+        "gps": "GPS と位置情報",
+        "core": "基本的な撮影情報"
+      },
+      "bestFile": {
+        "phone": "写真アプリやチャット経由ではなく、元の写真ファイルを使うのが最も確実です。",
+        "camera": "SD カードやカメラ本体から直接取り出した元 JPEG が最も信頼できます。"
+      },
+      "privacy": {
+        "phone": "スマホ写真は位置情報が残っている可能性があるため、共有前に GPS 項目を必ず確認してください。",
+        "camera": "専用カメラでも撮影日時、機材情報、編集ソフト情報は残ることがあるため、公開前に一度見直すと安心です。"
+      }
+    }
+  }
+}

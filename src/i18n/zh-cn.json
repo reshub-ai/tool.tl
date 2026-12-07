@@ -1,0 +1,339 @@
+{
+  "site": {
+    "name": "ExifCheck",
+    "tagline": "隐私优先的 EXIF 工具",
+    "description": "免费查看读取器可识别的照片元数据、生成分享副本，并编辑支持的 JPEG EXIF 字段。所选图片文件在浏览器本地处理。"
+  },
+  "nav": {
+    "home": "首页",
+    "tools": "工具",
+    "blog": "博客",
+    "about": "关于",
+    "exifViewer": "EXIF 查看器",
+    "exifRemover": "EXIF 清除器",
+    "exifEditor": "EXIF 编辑器",
+    "privacyPolicy": "隐私政策",
+    "termsOfService": "服务条款",
+    "contact": "联系我们",
+    "cookieConsent": {
+      "text": "本站使用 Cookie 以提升体验并展示广告。继续使用即同意我们的 <a href=\"/{locale}/privacy-policy/\" class=\"underline\">隐私政策</a>。",
+      "accept": "接受",
+      "decline": "拒绝"
+    },
+    "sitemap": "网站地图",
+    "language": "语言",
+    "resources": "资源",
+    "legal": "法律",
+    "breadcrumbHome": "首页",
+    "cameraGuides": "机型 EXIF 指南"
+  },
+  "hero": {
+    "title": "查看、删除和编辑 EXIF 数据",
+    "subtitle": "免费工具，图片在浏览器本地处理",
+    "description": "照片可能包含 GPS 位置、相机信息和拍摄时间。你可以检查读取器返回的字段、重新编码分享副本，或编辑支持的 JPEG 字段。工具在浏览器本地处理所选图片，无需上传这些图片。",
+    "cta": "立即开始"
+  },
+  "home": {
+    "whyTitle": "为什么 EXIF 数据很重要",
+    "whyDescription": "照片可能包含 GPS 位置、设备信息、日期或作者姓名等 EXIF 元数据。具体字段取决于文件及其导出过程。分享前，请检查可读取的元数据和画面中的可见信息。",
+    "toolsTitle": "我们的隐私优先工具",
+    "faqTitle": "常见问题"
+  },
+  "tools": {
+    "viewer": {
+      "title": "EXIF 查看器",
+      "description": "检查读取器返回的 EXIF、GPS、IPTC、XMP 和 ICC 字段。可读取的内容取决于文件格式及元数据结构。",
+      "cta": "查看 EXIF 数据"
+    },
+    "remover": {
+      "title": "EXIF 清除器",
+      "description": "在浏览器中重新编码生成分享副本，再检查下载文件是否仍有不想公开的元数据。",
+      "cta": "清除 EXIF 数据"
+    },
+    "editor": {
+      "title": "EXIF 编辑器",
+      "description": "编辑特定的 EXIF 字段——修改日期、删除 GPS、更新版权和作者信息。",
+      "cta": "编辑 EXIF 数据"
+    },
+    "relatedArticles": "相关文章"
+  },
+  "privacy": {
+    "badge": "所选图片在浏览器本地处理",
+    "browserOnly": "浏览器本地图片处理",
+    "noUpload": "无需上传图片",
+    "noStorage": "不在服务器保存图片",
+    "lastUpdated": "最后更新日期：2025年1月1日",
+    "overview": {
+      "title": "概述",
+      "content": "ExifCheck.com（“ExifCheck”、“我们”或“我们的”）致力于保护您的隐私。本隐私政策解释了当您访问我们的网站并使用我们的工具时，我们如何收集、使用和保护信息。"
+    },
+    "imageProcessing": {
+      "title": "图像处理",
+      "content": "您的图像绝不会上传到我们的服务器。所有图像处理——包括 EXIF 查看、删除和编辑——完全在您的网络浏览器中使用客户端 JavaScript 完成。我们完全无法访问您的照片、它们的元数据或从中派生的任何数据。"
+    },
+    "collection": {
+      "title": "我们收集的信息",
+      "analytics": {
+        "title": "分析",
+        "content": "只有选择“允许统计”后才加载 Google Analytics。它可能处理页面网址、来源、设备信息和 Cookie 标识，但我们不会发送照片或 EXIF 数据。可在页底“统计偏好设置”中拒绝或撤回同意，选择最多在设备上保存 180 天。广告同意由 Google 意见征求消息及其适用地区的“隐私权和 Cookie 设置”入口单独管理。Cloudflare 还提供托管、安全防护和基于浏览器的流量测量。"
+      },
+      "ads": {
+        "title": "广告",
+        "content": "我们使用 Google AdSense 展示广告。Google AdSense 可能会使用 Cookie 和类似技术根据您之前的访问情况投放广告。您可以访问 Google 广告设置来选择退出个性化广告。"
+      }
+    },
+    "noCollect": {
+      "title": "我们不收集的数据",
+      "items": [
+        "您的图像或照片",
+        "您图像中的 EXIF 元数据",
+        "个人信息（姓名、电子邮件、地址）",
+        "账户凭据（我们没有用户账户）",
+        "付款信息"
+      ]
+    },
+    "thirdParty": {
+      "title": "第三方服务",
+      "items": [
+        "Google AdSense — 用于展示广告",
+        "Cloudflare — 用于网站托管和 CDN 服务"
+      ]
+    },
+    "changes": {
+      "title": "本政策的变更",
+      "content": "我们可能会不时更新本隐私政策。我们将通过在此页面发布新的隐私政策并更新“最后更新”日期来通知您任何变更。"
+    },
+    "contact": {
+      "title": "联系方式",
+      "content": "如果您对本隐私政策有任何疑问，请通过我们的联系页面与我们联系。"
+    },
+    "pageDescription": "ExifCheck 隐私政策。了解我们如何保护您的数据 — 所有图像处理均在浏览器中 100% 完成，零服务器上传。"
+  },
+  "dropzone": {
+    "title": "将图片拖放到这里",
+    "subtitle": "或点击浏览文件",
+    "formats": "可选择 JPEG、PNG、HEIC、TIFF、WebP；元数据读取取决于读取器支持范围",
+    "formatsJpeg": "EXIF 编辑仅支持 JPEG 文件",
+    "privacy": "所选图片文件在浏览器本地处理，无需上传这些图片"
+  },
+  "viewer": {
+    "pageTitle": "EXIF 查看器：检查照片 GPS、相机和日期",
+    "pageDescription": "检查可读取的 EXIF、GPS 和 XMP 字段，或对比原图和分享副本。所选照片在浏览器本地处理，无需上传。",
+    "tabs": {
+      "camera": "相机",
+      "gps": "GPS / 位置",
+      "shooting": "拍摄参数",
+      "datetime": "日期与时间",
+      "software": "软件",
+      "iptc": "IPTC",
+      "xmp": "XMP",
+      "icc": "ICC 配置文件",
+      "thumbnail": "缩略图",
+      "all": "全部数据"
+    },
+    "gpsWarning": "隐私警告",
+    "gpsWarningText": "此图片包含 GPS 位置数据。建议在分享前将其删除。",
+    "exportJson": "导出 JSON",
+    "exportCsv": "导出 CSV",
+    "noData": "此读取器未返回元数据，但这不能证明文件中没有元数据。",
+    "noCategory": "此读取器未返回该分类的字段。",
+    "tagsFound": "找到 {count} 个标签",
+    "gpsData": "GPS 数据",
+    "processing": "正在处理图片...",
+    "clearAll": "全部清除",
+    "addMore": "+ 添加更多",
+    "appName": "ExifCheck EXIF 查看器"
+  },
+  "remover": {
+    "pageTitle": "EXIF 清除器：生成并复查照片副本",
+    "pageDescription": "在浏览器中重新编码生成 JPEG、PNG 或 WebP 副本，分享前复查可读取的 GPS 和其他元数据。请保留原图。",
+    "qualityLabel": "JPEG 质量",
+    "preserveOrientation": "保留方向（清除前应用旋转）",
+    "removeAll": "处理图片",
+    "processing": "处理中...",
+    "downloadAll": "全部下载为 ZIP",
+    "download": "下载",
+    "summary": "已复查 {images} 张图片：本读取器不再返回其中 {count} 个原有字段",
+    "before": "处理前",
+    "after": "处理后",
+    "tags": "个标签",
+    "tagsRemoved": "本读取器不再返回 {count} 个原有字段",
+    "clearAll": "全部清除",
+    "addMore": "+ 添加更多",
+    "pending": "等待处理",
+    "error": "错误",
+    "appName": "ExifCheck EXIF 清除器"
+  },
+  "editor": {
+    "pageTitle": "EXIF 编辑器——编辑照片元数据",
+    "pageDescription": "编辑 JPEG 照片中支持的 EXIF 字段，包括日期、GPS 坐标、作者和版权。文件在浏览器本地处理，下载后请重新检查。",
+    "fields": {
+      "datetime": "日期/时间",
+      "make": "相机品牌",
+      "model": "相机型号",
+      "gpsLat": "GPS 纬度",
+      "gpsLng": "GPS 经度",
+      "description": "描述",
+      "artist": "作者/艺术家",
+      "copyright": "版权"
+    },
+    "removeGps": "仅删除 GPS",
+    "applyChanges": "应用更改",
+    "applying": "正在应用...",
+    "download": "下载修改后的图片",
+    "preview": "预览更改",
+    "original": "原始",
+    "modified": "修改后",
+    "jpegOnly": "EXIF 编辑目前仅支持 JPEG 文件，请上传 JPEG 格式的图片。",
+    "tryAnother": "换一张图片",
+    "clear": "清除",
+    "success": "更改已成功应用。点击「下载修改后的图片」进行保存。",
+    "reading": "正在读取 EXIF 数据...",
+    "noField": "无 {field} 数据",
+    "appName": "ExifCheck EXIF 编辑器"
+  },
+  "blog": {
+    "title": "博客",
+    "description": "了解 EXIF 元数据、照片隐私保护最佳实践以及数码摄影技巧，保护您的个人信息安全。",
+    "readMore": "阅读更多",
+    "publishedOn": "发布于",
+    "updatedOn": "更新于",
+    "byAuthor": "作者",
+    "relatedPosts": "相关文章",
+    "tableOfContents": "目录",
+    "newer": "更新的文章",
+    "older": "更早的文章",
+    "page": "页",
+    "pageTitle": "EXIF 数据与照片隐私博客"
+  },
+  "about": {
+    "title": "关于 ExifCheck",
+    "mission": "我们的使命是让每个人都能轻松保护照片隐私。ExifCheck 提供免费的浏览器端工具，用于查看、清除和编辑 EXIF 元数据——无需将文件上传到任何服务器。",
+    "whyTitle": "为什么我们创建了 ExifCheck",
+    "whyContent": "照片可能包含 GPS 坐标、设备信息、日期和其他元数据，但并非每个文件都有这些字段。ExifCheck 提供免费工具，帮助检查读取器可识别的内容并准备分享副本。发布前，请核查最终文件和可见画面。",
+    "privacyTitle": "我们的隐私承诺",
+    "privacyContent": "当前图片工具通过 JavaScript 在浏览器本地处理所选文件，无需上传这些图片。本地处理不保证匿名，也不保证检测出每个元数据字段。网站分析和广告是独立的机制，详情请参阅隐私政策。",
+    "toolsTitle": "我们的工具",
+    "contactTitle": "联系我们",
+    "contactDescription": "有任何问题、反馈或建议？我们期待您的来信。"
+  },
+  "contact": {
+    "title": "联系我们",
+    "description": "对 EXIF 数据或照片隐私有疑问？联系 ExifCheck 团队 — 我们期待您的反馈和建议。",
+    "name": "你的姓名",
+    "email": "你的邮箱",
+    "message": "留言内容",
+    "send": "发送消息"
+  },
+  "footer": {
+    "copyright": "© {year} ExifCheck.com. 保留所有权利。",
+    "madeWith": "为隐私而生。",
+    "termsOfService": "服务条款",
+    "friendlyLinks": "友情链接"
+  },
+  "terms": {
+    "title": "服务条款",
+    "lastUpdated": "最后更新日期：2026年3月9日",
+    "acceptance": {
+      "title": "1. 接受条款",
+      "content": "访问和使用 ExifCheck.com（以下简称“ExifCheck”或“我们”），即表示您同意遵守本服务条款以及所有适用的法律法规。"
+    },
+    "useLicense": {
+      "title": "2. 使用许可",
+      "content": "ExifCheck 提供免费的、基于浏览器的工具，仅供个人非商业用途使用。您不得将我们的服务用于任何非法目的或侵犯他人权益。"
+    },
+    "disclaimer": {
+      "title": "3. 免责声明",
+      "content": "我们的工具按“原样”提供。虽然我们力求准确，但 ExifCheck 不对元数据处理的可靠性或准确性作任何保证。所有处理均在您的浏览器本地完成；我们不存储或验证您的数据。"
+    },
+    "limitations": {
+      "title": "4. 限制",
+      "content": "在任何情况下，对于因使用或无法使用我们的工具而产生的任何损害，ExifCheck 均不承担责任，即使我们已被告知发生此类损害的可能性。"
+    },
+    "termination": {
+      "title": "5. 终止",
+      "content": "我们保留随时修改或停止服务的权利，恕不另行通知。"
+    },
+    "contact": {
+      "prefix": "如果您对本服务条款有任何疑问，请通过我们的",
+      "linkText": "联系页面与我们联系",
+      "title": "联系方式"
+    },
+    "pageDescription": "ExifCheck 服务条款。请阅读使用我们免费浏览器端 EXIF 元数据工具的条款和条件。"
+  },
+  "faq": [
+    {
+      "question": "什么是 EXIF 数据？",
+      "answer": "EXIF（可交换图像文件格式）数据是相机和智能手机嵌入到照片中的元数据。它可能包含相机设置、GPS 坐标、时间戳、设备信息等内容。"
+    },
+    {
+      "question": "我的数据在 ExifCheck 上安全吗？",
+      "answer": "图片工具通过 JavaScript 在浏览器本地处理所选文件，无需上传这些图片。这不保证匿名，也不保证检测出每个元数据字段。分享前请检查最终文件。"
+    },
+    {
+      "question": "支持哪些图片格式？",
+      "answer": "查看器可选择 JPEG、PNG、HEIC、TIFF 和 WebP，但当前读取器支持解析 JPEG、PNG、HEIC 和 TIFF 中的元数据，不支持 WebP。可读取的字段取决于格式和文件结构，预览还可能取决于浏览器能否解码。清除器接受 JPEG、PNG 和 WebP，但浏览器解码和元数据重新读取都必须成功。编辑器仅支持 JPEG 文件。这些输入列表不代表所有格式或文件均已实测验证。"
+    },
+    {
+      "question": "可以同时处理多张图片吗？",
+      "answer": "查看器和清除器支持多张图片；编辑器一次处理一张 JPEG。打开其他文件前，请先下载已编辑的副本。"
+    },
+    {
+      "question": "为什么要删除照片中的 EXIF 数据？",
+      "answer": "照片可能包含不想公开的 GPS 坐标、设备标识或时间戳。删除可读取的敏感字段可以减少信息暴露，但无法隐藏可见画面，也不能替代对最终文件的检查。"
+    },
+    {
+      "question": "删除 EXIF 数据会影响图片质量吗？",
+      "answer": "清除工具会生成新图片。JPEG 和 WebP 会重新编码，质量设为 100% 也不是无损处理；PNG 保留透明度。请保留原图，对比下载副本，并在分享前重新检查元数据。"
+    }
+  ],
+  "cameraGuides": {
+    "index": {
+      "heading": "机型 EXIF 指南",
+      "description": "按品牌和机型浏览 EXIF 字段清单，并直接进入工具查看或移除元数据。",
+      "badge": "指南目录",
+      "total": "指南总数",
+      "mirrorless": "微单相机",
+      "phones": "手机",
+      "jumpTitle": "按品牌跳转",
+      "jumpText": "点击下方品牌标签，快速跳到你要查看的相机或手机系列。",
+      "openViewer": "打开 EXIF Viewer",
+      "models": "个指南",
+      "model": "个指南",
+      "openGuide": "查看指南",
+      "fieldSuffix": "个字段",
+      "cardText": "优先检查 {fields} 这些关键字段，再继续看完整 EXIF 清单。"
+    },
+    "detail": {
+      "guideSuffix": "EXIF 数据查看指南",
+      "description": "整理 {model} 原图里最值得检查的 EXIF 字段、原始文件建议和隐私检查重点。",
+      "bestFields": "{model} 最值得先看的 EXIF 字段",
+      "fileTitle": "建议优先使用什么文件",
+      "privacyTitle": "隐私检查提醒",
+      "actionsTitle": "相关操作",
+      "openViewer": "用 EXIF Viewer 检查 {model}",
+      "removeMeta": "如果不需要就移除元数据",
+      "browseMore": "查看更多机型指南",
+      "openTool": "打开 EXIF Viewer",
+      "basics": "先了解 EXIF 基础",
+      "field": "字段",
+      "why": "检查重点",
+      "summary": "查看 {model} 时，可先检查 {focus}。仅凭元数据不能证明文件是未经修改的原图。",
+      "fallback": "这个字段是否保留，往往取决于机型和导出方式。",
+      "focus": {
+        "lens": "镜头信息与拍摄参数",
+        "shutter": "隐藏计数字段",
+        "gps": "GPS 与位置信息",
+        "core": "基础拍摄信息"
+      },
+      "bestFile": {
+        "phone": "最好直接使用相册原图，不要用聊天软件或二次导出的文件。",
+        "camera": "最可靠的是 SD 卡或机身里直接导出的原始 JPEG。"
+      },
+      "privacy": {
+        "phone": "手机照片更容易残留 GPS 位置信息，分享前建议优先检查定位字段。",
+        "camera": "即使是相机原图，也可能保留拍摄时间、机身镜头信息和后期软件记录，公开前最好先检查一遍。"
+      }
+    }
+  }
+}
