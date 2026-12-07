@@ -61,7 +61,7 @@ const articleJsonLd = {
     <div class="flex items-center gap-4 text-sm" style="color: var(--color-text-secondary)">
       <time>{t('blog.published', locale)} {article.created_at?.slice(0, 10)}</time>
       {article.category_name && <span>{article.category_name}</span>}
-      <span><span class="view-count" data-slug={slug}>—</span> {t('blog.views', locale)}</span>
+      {!article.is_migrated && <span><span class="view-count" data-slug={slug}>—</span> {t('blog.views', locale)}</span>}
     </div>
   </header>
 
@@ -76,22 +76,22 @@ const articleJsonLd = {
   )}
 
   <footer class="mt-10 pt-6 border-t flex items-center gap-6" style="border-color: var(--color-border)">
-    <button
+    {!article.is_migrated && <button
       class="like-btn flex items-center gap-1 px-4 py-2 rounded border text-sm"
       style="border-color: var(--color-border); color: var(--color-text)"
       data-slug={slug}
       data-action="like"
     >
       👍 {t('blog.like', locale)} <span class="like-count">{article.likes}</span>
-    </button>
-    <button
+    </button>}
+    {!article.is_migrated && <button
       class="dislike-btn flex items-center gap-1 px-4 py-2 rounded border text-sm"
       style="border-color: var(--color-border); color: var(--color-text)"
       data-slug={slug}
       data-action="dislike"
     >
       👎 {t('blog.dislike', locale)} <span class="dislike-count">{article.dislikes}</span>
-    </button>
+    </button>}
   </footer>
 </BlogLayout>
 

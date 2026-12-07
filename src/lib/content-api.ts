@@ -1,3 +1,5 @@
+import exifcheckArticles from '@/data/exifcheck-blog.json';
+
 /**
  * Content API client — fetches articles, categories, etc. from content-api microservice.
  */
@@ -24,7 +26,18 @@ export interface Article {
   dislikes: number;
   created_at: string;
   updated_at: string;
+  locale: string;
+  author?: string;
+  is_migrated?: boolean;
 }
+
+const migratedArticles = exifcheckArticles as Article[];
+const migratedCategoryNames: Record<string, string> = {
+  en: 'EXIF Guides',
+  ja: 'EXIFガイド',
+  'zh-CN': 'EXIF 教程',
+  'zh-TW': 'EXIF 教學',
+};
 
 export interface Category {
   id: number;
@@ -41,6 +54,16 @@ export async function fetchArticles(
   categorySlug?: string,
   locale = 'en'
 ): Promise<{ articles: Article[]; total: number; pages: number }> {
+  if (categorySlug === 'exifcheck') {
+    const items = migratedArticles.filter((article) => article.locale === locale);
+    const offset = (page - 1) * perPage;
+    return {
+      articles: items.slice(offset, offset + perPage),
+      total: items.length,
+      pages: Math.ceil(items.length / perPage),
+    };
+  }
+
   const params = new URLSearchParams({
     site_id: SITE_ID,
     limit: String(perPage),
@@ -68,6 +91,7 @@ export async function fetchArticles(
     dislikes: d.dislike_count ?? d.dislikes ?? 0,
     created_at: d.created_at || '',
     updated_at: d.updated_at || d.created_at || '',
+    locale,
   }));
   return {
     articles: items,
@@ -77,8 +101,13 @@ export async function fetchArticles(
 }
 
 export async function fetchArticleBySlug(slug: string, locale = 'en'): Promise<Article | null> {
+  const migrated = migratedArticles.find((article) => article.slug === slug && article.locale === locale);
+  if (migrated) return migrated;
+
   const res = await fetch(`${CONTENT_API_BASE}/api/articles/${encodeURIComponent(slug)}?site_id=${SITE_ID}&lang=${locale}`);
-  if (res.status === 404) return null;
+  if (res.status === 404) {
+    return migratedArticles.find((article) => article.slug === slug && article.locale === locale) || null;
+  }
   if (!res.ok) throw new Error(`Article API error: ${res.status}`);
   const json = await res.json();
   const d = json.data || json;
@@ -97,6 +126,7 @@ export async function fetchArticleBySlug(slug: string, locale = 'en'): Promise<A
     dislikes: d.dislike_count ?? d.dislikes ?? 0,
     created_at: d.created_at || '',
     updated_at: d.updated_at || d.created_at || '',
+    locale,
   };
 }
 
@@ -106,7 +136,7 @@ export async function fetchCategories(locale = 'en'): Promise<Category[]> {
   const json = await res.json();
   // API returns { data: [...], ok: true } with key/name/article_count
   const items = json.data || json || [];
-  return items.map((c: any) => ({
+  const categories = items.map((c: any) => ({
     id: c.id || 0,
     name: c.name || c.key || '',
     slug: c.slug || c.key || '',
@@ -114,6 +144,17 @@ export async function fetchCategories(locale = 'en'): Promise<Category[]> {
     article_count: c.article_count || 0,
     last_updated: c.last_updated || null,
   }));
+  if (!categories.some((category: Category) => category.slug === 'exifcheck')) {
+    categories.push({
+      id: -1,
+      name: migratedCategoryNames[locale] || migratedCategoryNames.en,
+      slug: 'exifcheck',
+      desc: migratedCategoryNames[locale] || migratedCategoryNames.en,
+      article_count: migratedArticles.filter((article) => article.locale === locale).length,
+      last_updated: null,
+    });
+  }
+  return categories;
 }
 
 export async function postArticleView(slug: string): Promise<void> {

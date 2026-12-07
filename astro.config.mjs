@@ -4,6 +4,17 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
+import exifcheckBlog from './src/data/exifcheck-blog.json' with { type: 'json' };
+
+const exifcheckBlogCategoryPages = [
+  `${SITE_URL}/blog?category=exifcheck`,
+  `${SITE_URL}/ja/blog?category=exifcheck`,
+  `${SITE_URL}/zh-CN/blog?category=exifcheck`,
+  `${SITE_URL}/zh-TW/blog?category=exifcheck`,
+];
+const exifcheckBlogArticlePages = exifcheckBlog.map((article) =>
+  `${SITE_URL}${article.locale === 'en' ? '' : `/${article.locale}`}/blog/${article.slug}`
+);
 
 export default defineConfig({
   site: SITE_URL,
@@ -26,6 +37,7 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
+      customPages: [...exifcheckBlogCategoryPages, ...exifcheckBlogArticlePages],
       filter: (page) => {
         const pathname = new URL(page).pathname.replace(/\/+$/, '') || '/';
         return !pathname.includes('/404') && pathname !== '/q';
