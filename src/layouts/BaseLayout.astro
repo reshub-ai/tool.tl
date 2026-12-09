@@ -171,18 +171,6 @@ const websiteJsonLd = {
       })();
     </script>
 
-    <!-- Google Analytics via self-hosted proxy -->
-    <script is:inline async src={`/beacon/gtag/js?id=${import.meta.env.PUBLIC_GA_ID}`}></script>
-    <script is:inline define:vars={{ gaId: import.meta.env.PUBLIC_GA_ID }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      var proxyUrl = window.location.protocol + "//" + window.location.hostname + "/beacon/";
-      gtag('config', gaId, {
-        'transport_url': proxyUrl
-      });
-    </script>
-
     <!-- Google AdSense -->
     {adClient && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClient}`} crossorigin="anonymous"></script>}
 
