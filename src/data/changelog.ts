@@ -5,6 +5,73 @@ export interface ChangelogItem {
 
 export const CHANGELOG: ChangelogItem[] = [
   {
+    date: '2026-12-10',
+    lines: {
+      en: [
+        '🛠 Fixed the EXIF Viewer task selector so the active task is clearly highlighted.',
+        '🔒 Removed Google Analytics tracking from tool.tl.',
+      ],
+      'zh-CN': [
+        '🛠 修复 EXIF 查看器任务切换按钮的选中样式，让当前任务更清晰。',
+        '🔒 移除了 tool.tl 的 Google Analytics 统计代码。',
+      ],
+      'zh-TW': [
+        '🛠 修復 EXIF 檢視器任務切換按鈕的選取樣式，讓目前任務更清楚。',
+        '🔒 移除了 tool.tl 的 Google Analytics 統計程式碼。',
+      ],
+      ja: [
+        '🛠 EXIFビューアのタスク切り替えボタンを修正し、選択中のタスクを分かりやすくしました。',
+        '🔒 tool.tl から Google Analytics のトラッキングコードを削除しました。',
+      ],
+    },
+  },
+  {
+    date: '2026-12-07',
+    lines: {
+      en: [
+        '🖼️ Expanded the EXIF Viewer into a browser-based workbench with metadata comparison, batch audits, field search and export, read diagnostics, camera samples, image comparison and selective cleanup.',
+        '🧹 Added dedicated EXIF Remover and EXIF Editor pages. Image files are processed in the browser; the remover creates a re-encoded copy, and the editor supports selected JPEG fields.',
+        '📝 Migrated localized ExifCheck articles into the ExifCheck category on the tool.tl blog.',
+        'ℹ️ Updated shared file-safety guidance to explain that data handling varies by tool, and users should follow each tool page’s instructions.',
+      ],
+      'zh-CN': [
+        '🖼️ 将 EXIF 查看器扩展为浏览器本地工作台，新增元数据对比、批量审查、字段搜索与导出、读取诊断、相机样本、图片对比和选择性清理。',
+        '🧹 新增独立的 EXIF 清除器和 EXIF 编辑器页面。图片在浏览器本地处理；清除器会重新编码生成副本，编辑器支持修改部分 JPEG 字段。',
+        '📝 将 ExifCheck 的多语言文章迁入 tool.tl 博客的 ExifCheck 分类。',
+        'ℹ️ 更新文件安全说明，明确数据处理方式因工具而异，使用前应阅读对应工具页面的说明。',
+      ],
+      'zh-TW': [
+        '🖼️ 將 EXIF 檢視器擴充為瀏覽器本機工作台，新增中繼資料比較、批次檢查、欄位搜尋與匯出、讀取診斷、相機樣本、圖片比較和選擇性清理。',
+        '🧹 新增獨立的 EXIF 清除器和 EXIF 編輯器頁面。圖片在瀏覽器本機處理；清除器會重新編碼產生副本，編輯器支援修改部分 JPEG 欄位。',
+        '📝 將 ExifCheck 的多語言文章遷入 tool.tl 部落格的 ExifCheck 分類。',
+        'ℹ️ 更新檔案安全說明，明確指出資料處理方式因工具而異，使用前請閱讀對應工具頁面的說明。',
+      ],
+      ja: [
+        '🖼️ EXIFビューアをブラウザー内で使えるワークベンチに拡張。メタデータ比較、一括監査、項目検索とエクスポート、読み取り診断、カメラサンプル、画像比較、選択的な削除に対応しました。',
+        '🧹 EXIF削除ツールとEXIFエディターの専用ページを追加しました。画像はブラウザー内で処理され、削除ツールは再エンコードしたコピーを作成し、エディターは一部のJPEG項目を編集できます。',
+        '📝 ExifCheck の多言語記事を tool.tl ブログの ExifCheck カテゴリに移行しました。',
+        'ℹ️ ファイルの安全性に関する共通説明を更新し、データの取り扱いはツールごとに異なるため、各ページの案内を確認するよう明記しました。',
+      ],
+    },
+  },
+  {
+    date: '2026-11-21',
+    lines: {
+      en: [
+        '🌐 Improved the IP connectivity checker: port is now optional, and results distinguish filtered/no-response states from unavailable probes. The guidance no longer treats missing responses as proof that a server is down or a port is closed.',
+      ],
+      'zh-CN': [
+        '🌐 改进 IP 连通性检测：端口现在可以留空，结果会区分过滤/无响应与探测节点不可用；无响应不再被直接解释为服务器宕机或端口关闭。',
+      ],
+      'zh-TW': [
+        '🌐 改進 IP 連通性檢測：埠現在可以留空，結果會區分過濾／無回應與探測節點無法使用；無回應不再直接解讀為伺服器當機或埠關閉。',
+      ],
+      ja: [
+        '🌐 IP接続チェッカーを改善しました。ポートは任意になり、フィルタリングや無応答とプローブ利用不可を区別します。応答がないだけでサーバー停止やポート閉鎖とは判断しません。',
+      ],
+    },
+  },
+  {
     date: '2026-09-10',
     lines: {
       en: [
