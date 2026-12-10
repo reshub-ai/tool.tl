@@ -300,7 +300,6 @@ export default function ExifViewer({ locale = 'en' }: Props) {
           <p className="text-sm leading-relaxed text-gray-700">{selective.description}</p>
           <p className="text-xs leading-relaxed text-gray-600">{selective.limits}</p>
         </section>
-        <MetadataComparison key="empty" images={images} locale={locale} />
         <ShareReviewIntro locale={locale} />
         <MetadataSources locale={locale} />
         <ContainerCleanup locale={locale} disabled onGenerate={createCopy} />
@@ -404,7 +403,7 @@ export default function ExifViewer({ locale = 'en' }: Props) {
       </div>
       <div id={`${reviewId}-comparison`} tabIndex={-1} data-viewer-task="compare" hidden={task !== 'compare'} className="scroll-mt-24 space-y-4">
         {images.length < 2 && <p role="status" className="text-sm text-gray-700">{taskCopy.needTwo}</p>}
-        <MetadataComparison key={`loaded-${pair.revision}`} images={images} locale={locale} initialPair={[pair.original, pair.shared]} onPairChange={(original, shared) => setPair((previous) => ({ ...previous, original, shared }))} />
+        {task === 'compare' && <MetadataComparison key={`loaded-${pair.revision}`} images={images} locale={locale} initialPair={[pair.original, pair.shared]} onPairChange={(original, shared) => setPair((previous) => ({ ...previous, original, shared }))} />}
       </div>
       <div data-viewer-task="inspect" hidden={task !== 'inspect'} className="space-y-6">
       {current.hasGps && (
