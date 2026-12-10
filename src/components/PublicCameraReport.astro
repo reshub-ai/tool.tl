@@ -1,0 +1,34 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import samples from '@/data/public-camera-samples.json' with { type: 'json' };
+import { getLocalizedPath } from '@/i18n/utils';
+import type { Locale } from '@/i18n/config';
+
+const { locale } = Astro.props as { locale: Locale };
+const copy = {
+  en: { title: 'Public camera sample sources and test report', description: 'Sources, licenses, derivative details and reader checks for the public EXIF camera samples.', intro: 'These public samples are metadata-reduced derivatives made from files shared under the licenses linked below. They are provided to demonstrate fields returned by this browser reader.', derivative: 'Derivative file', source: 'Original public source', license: 'License', author: 'Photographer', integrity: 'Integrity check', fields: 'Reader reference fields', note: 'Scope and limits', scope: 'The downloadable samples contain only the primary image and an allowlisted set of metadata fields. GPS, MakerNotes, user comments and other unapproved metadata were removed. They are not unchanged camera originals. A successful read checks this derivative against its pinned size, SHA-256 and expected fields; it does not certify every file from the camera model or prove original-file editing compatibility.', article: 'Read the camera-specific guide', report: 'A sample test is a reproducible check of this derivative, not an authenticity or compatibility certification.' },
+  'zh-CN': { title: '公开相机样本来源、许可与测试报告', description: 'tool.tl 公开 EXIF 相机样本的来源、许可、衍生文件说明和读取器校验结果。', intro: '以下公开样本由对应许可下分享的文件生成，经过元数据精简，用于展示本地读取器实际返回的字段。', derivative: '本站衍生文件', source: '公开原始来源', license: '许可', author: '摄影者', integrity: '完整性校验', fields: '读取器参考字段', note: '范围与限制', scope: '供下载的样本仅保留主图和白名单元数据字段。GPS、MakerNotes、用户评论及其它非白名单元数据已移除，因此不是未经修改的相机原片。加载成功表示衍生文件通过固定大小、SHA-256 和预期字段校验；这不代表该机型的所有文件都兼容，也不能证明原始文件可编辑。', article: '阅读相机型号说明', report: '样本测试用于复核此衍生文件，不构成真实性或机型兼容性认证。' },
+  'zh-TW': { title: '公開相機樣本來源、授權與測試報告', description: 'tool.tl 公開 EXIF 相機樣本的來源、授權、衍生檔案說明及讀取器校驗結果。', intro: '以下公開樣本由對應授權下分享的檔案製作，經過中繼資料精簡，用於展示本機讀取器實際回傳的欄位。', derivative: '本站衍生檔案', source: '公開原始來源', license: '授權', author: '攝影者', integrity: '完整性校驗', fields: '讀取器參考欄位', note: '範圍與限制', scope: '供下載的樣本僅保留主圖和白名單中繼資料欄位。GPS、MakerNotes、使用者評論及其他非白名單中繼資料已移除，因此不是未修改的相機原片。載入成功表示衍生檔案通過固定大小、SHA-256 和預期欄位校驗；這不代表該機型的所有檔案都相容，也不能證明原始檔案可編輯。', article: '閱讀相機型號指南', report: '樣本測試用於複核此衍生檔案，不構成真實性或機型相容性認證。' },
+  ja: { title: '公開カメラサンプルの出典・ライセンス・検証報告', description: 'tool.tl の公開 EXIF カメラサンプルの出典、ライセンス、派生ファイルと読み取り検証。', intro: '以下の公開サンプルは、リンク先のライセンスで共有されたファイルからメタデータを減らして作成しました。ブラウザー内の読み取り結果を示します。', derivative: '派生ファイル', source: '公開元ファイル', license: 'ライセンス', author: '撮影者', integrity: '完全性チェック', fields: '読み取り参照フィールド', note: '範囲と制限', scope: '配布するサンプルには主画像と許可リスト内のメタデータのみが含まれます。GPS、MakerNotes、ユーザーコメントなど許可リスト外の情報を削除しているため、未変更のカメラ原本ではありません。読み取り成功は、この派生ファイルのサイズ、SHA-256、期待フィールドを検証したことを示します。機種全体の互換性や原本の編集可能性を証明するものではありません。', article: '機種別ガイドを読む', report: 'このサンプル検証は派生ファイルを再確認するもので、真正性や機種互換性の認証ではありません。' },
+}[locale];
+const articleSlug: Record<string, string> = { 'olympus-e-m10': 'olympus-e-m10-exif-data', 'sony-a7-iv': 'sony-a7m4-shutter-count' };
+---
+
+<PageLayout title={copy.title} description={copy.description} locale={locale} canonicalPath="lab/metadata-check">
+  <h1>{copy.title}</h1>
+  <p>{copy.intro}</p>
+  {samples.map((sample) => <section id={`camera-file-${sample.id}`} class="scroll-mt-24">
+    <h2>{sample.label}</h2>
+    <p>{copy.author}: <a href={sample.authorUrl}>{sample.author}</a> · {copy.license}: <a href={sample.licenseUrl}>{sample.license}</a></p>
+    <p>{copy.source}: <a href={sample.sourceUrl}>{sample.sourceUrl}</a></p>
+    <h3>{copy.derivative}</h3>
+    <p><a href={sample.url} download>{sample.url}</a> · {sample.bytes.toLocaleString('en')} B · JPEG</p>
+    <h3>{copy.integrity}</h3>
+    <p>SHA-256: <code>{sample.sha256}</code></p>
+    <p>{copy.fields}: {sample.fieldNames.join(', ')}</p>
+    <p>{copy.report}</p>
+    <h3>{copy.note}</h3>
+    <p>{copy.scope}</p>
+    <p><a href={getLocalizedPath(`/blog/${articleSlug[sample.id]}`, locale)}>{copy.article}</a></p>
+  </section>)}
+</PageLayout>

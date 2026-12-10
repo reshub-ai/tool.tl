@@ -9,6 +9,8 @@ export default function PublicCameraSamples({ locale, disabled, loadingId, messa
   onLoad: (id: string) => void; onCancel: () => void;
 }) {
   const copy = publicCameraCopy[locale as keyof typeof publicCameraCopy] ?? publicCameraCopy.en;
+  const routeLocale = locale.toLowerCase() === 'zh-cn' ? 'zh-CN' : locale.toLowerCase() === 'zh-tw' ? 'zh-TW' : locale;
+  const reportPath = (id: string) => `${localePath('/lab/metadata-check/', routeLocale)}#camera-file-${id}`;
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
   const [preferred, setPreferred] = useState('');
@@ -29,7 +31,7 @@ export default function PublicCameraSamples({ locale, disabled, loadingId, messa
           <p className="text-xs text-gray-600">{new Intl.NumberFormat(locale).format(sample.bytes)} B · JPEG</p>
           <p className="text-xs leading-relaxed text-gray-600">{copy.credit}: <a href={sample.authorUrl} className="underline">{sample.author}</a> · <a href={sample.licenseUrl} className="underline">{sample.license}</a></p>
           <Button onClick={() => onLoad(sample.id)} disabled={!ready || disabled} size="sm" variant="outline" aria-label={`${copy.action}: ${sample.label}`}>{copy.action}</Button>
-          <a href={`${localePath('/lab/metadata-check/', locale)}#camera-file-${sample.id}`} className="block text-xs text-primary-700 underline">{copy.report}</a>
+          <a href={reportPath(sample.id)} className="block text-xs text-primary-700 underline">{copy.report}</a>
         </section>)}</div>
       </div>
     </details>
@@ -45,7 +47,7 @@ export function PublicCameraNotice({ id, changed, locale }: { id: string; change
   return <aside className="space-y-2 rounded-xl border border-teal-200 bg-teal-50/40 p-4 text-xs leading-relaxed text-gray-700">
     <p className="font-semibold">{changed ? copy.changed : copy.current}</p>
     <p>{copy.credit}: <a href={sample.authorUrl} className="underline">{sample.author}</a> · <a href={sample.licenseUrl} className="underline">{sample.license}</a></p>
-    <a href={`${localePath('/lab/metadata-check/', locale)}#camera-file-${sample.id}`} className="text-primary-700 underline">{copy.report}</a>
+    <a href={reportPath(sample.id)} className="text-primary-700 underline">{copy.report}</a>
     <p>{copy.next}</p>
   </aside>;
 }

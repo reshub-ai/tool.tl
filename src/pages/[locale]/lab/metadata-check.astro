@@ -1,0 +1,9 @@
+---
+import PublicCameraReport from '@/components/PublicCameraReport.astro';
+import { locales, type Locale } from '@/i18n/config';
+export function getStaticPaths() {
+  return locales.filter((locale) => locale !== 'en').map((locale) => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as Locale;
+---
+<PublicCameraReport locale={locale} />
