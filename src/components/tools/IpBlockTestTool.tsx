@@ -15,6 +15,7 @@ type Verdict = 'normal' | 'blocked' | 'partial' | 'unreachable' | 'unknown';
 interface Result {
   ip: string;
   port: number | null;
+  foreignSource?: "primary" | "globalping" | "mixed" | "none";
   foreign: { tcp: Status; icmp: Status };
   domestic: { tcp: Status; icmp: Status };
   verdict: Verdict;
@@ -22,6 +23,7 @@ interface Result {
 
 const i18n: Record<string, Record<string, string>> = {
   en: {
+    fallback: 'If the overseas probe fails, Globalping receives the target IP and any requested TCP port. Results may be public.',
     ip: 'IP', port: 'Port (optional)', test: 'Test', testing: 'Testing…',
     ipPlaceholder: 'e.g. 104.243.19.163', portPlaceholder: 'e.g. 443',
     domesticTcp: 'Domestic TCP', domesticIcmp: 'Domestic ICMP',
@@ -36,6 +38,7 @@ const i18n: Record<string, Record<string, string>> = {
     intro: 'Check IP and optional port connectivity. Leave the port blank to test only whether the IP responds. GFW checks require an actual probe inside China.',
   },
   'zh-CN': {
+    fallback: '国外节点故障时将自动改用 Globalping，目标 IP 和所测端口会发送至该平台，测量结果可能公开。',
     ip: 'IP', port: '端口（可选）', test: '测试', testing: '测试中…',
     ipPlaceholder: '例如 104.243.19.163', portPlaceholder: '留空则仅检测 IP 连通性',
     domesticTcp: '国内 TCP', domesticIcmp: '国内 ICMP',
@@ -50,6 +53,7 @@ const i18n: Record<string, Record<string, string>> = {
     intro: '检测 IP / 指定端口的连通性。端口可留空；留空时仅检查 IP 响应。判断是否被墙需要真实的国内探测点。',
   },
   'zh-TW': {
+    fallback: '國外節點故障時會自動改用 Globalping，目標 IP 和測試連接埠會傳送至該平台，測量結果可能公開。',
     ip: 'IP', port: '埠（可選）', test: '測試', testing: '測試中…',
     ipPlaceholder: '例如 104.243.19.163', portPlaceholder: '例如 443',
     domesticTcp: '國內 TCP', domesticIcmp: '國內 ICMP',
@@ -64,6 +68,7 @@ const i18n: Record<string, Record<string, string>> = {
     intro: '檢測 IP 與可選埠的連通性。埠留空時只檢查 IP 是否有回應；判斷封鎖需要實際的中國境內探測點。',
   },
   ja: {
+    fallback: '海外ノードの障害時は Globalping に対象 IP と指定ポートを送信します。測定結果が公開される場合があります。',
     ip: 'IP', port: 'ポート（任意）', test: 'テスト', testing: 'テスト中…',
     ipPlaceholder: '例: 104.243.19.163', portPlaceholder: '例: 443',
     domesticTcp: '国内 TCP', domesticIcmp: '国内 ICMP',
@@ -180,7 +185,7 @@ export default function IpBlockTestTool({ slug, locale }: Props) {
 
   return (
     <div className="tool-network-area">
-      <p style={{ marginBottom: '1rem', color: 'var(--color-text-secondary)', fontSize: '0.9rem' }}>{t.intro}</p>
+      <p style={{ marginBottom: '1rem', color: 'var(--color-text-secondary)', fontSize: '0.9rem' }}>{t.intro}<br />{t.fallback}</p>
 
       <form onSubmit={handleSubmit}>
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
@@ -235,6 +240,7 @@ export default function IpBlockTestTool({ slug, locale }: Props) {
               padding: '0.5rem 0.25rem', borderBottom: '1px solid var(--color-border)',
             }}>
               {result.port ? `${result.ip}:${result.port}` : result.ip}
+              {(result.foreignSource === 'globalping' || result.foreignSource === 'mixed') && ' · Globalping'}
             </div>
             {result.port !== null && <Row label={t.domesticTcp} status={result.domestic.tcp} t={t} />}
             <Row label={t.domesticIcmp} status={result.domestic.icmp} t={t} />
