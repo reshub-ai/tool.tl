@@ -17,8 +17,6 @@ interface Props {
 
 const { locale, currentPath } = Astro.props;
 
-Astro.response.headers.set('Cache-Control', 'no-store');
-
 const FEATURED_IDS = [
   'compress-pdf',
   'pdf-to-word',
@@ -50,7 +48,7 @@ const mostUsedTools = rankedTools
   }>;
 
 const featuredTools = FEATURED_IDS
-  .filter((id) => toolsMap[id] && !rankedToolIds.has(id))
+  .filter((id) => toolsMap[id])
   .map((id) => toolsMap[id]);
 
 function fmtLabel(tpl: string, count: number) {
@@ -97,15 +95,17 @@ function fmtLabel(tpl: string, count: number) {
     </div>
 
     <!-- Most Used -->
-    {mostUsedTools.length > 0 && (
-      <section class="rounded-2xl border p-6 mb-6" style="background: var(--color-card-bg); border-color: var(--color-border)">
+    <section id="ranked-tools" hidden={!mostUsedTools.length}
+        data-catalog={JSON.stringify(allTools.map(tool => [tool.slug, getLocalizedPath(tool.slug, locale), getToolName(tool, locale), getToolDescription(tool, locale)]))}
+        data-recent={t('top_tools.recent_usage_label', locale)}
+        data-total={t('top_tools.usage_count_label', locale)} class="rounded-2xl border p-6 mb-6" style="background: var(--color-card-bg); border-color: var(--color-border)">
         <h2 class="flex items-center gap-2 text-xl font-bold mb-1" style="color: var(--color-text)">
           <span aria-hidden="true">🔥</span>
           {t('top_tools.most_used_title', locale)}
         </h2>
         <p class="text-sm mb-5" style="color: var(--color-text-secondary)">{t('top_tools.most_used_subtitle', locale)}</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {mostUsedTools.map(({ tool, usage_count, recent_usage_count }) => (
+          {(mostUsedTools.length ? mostUsedTools : [{ tool: allTools[0], usage_count: 0, recent_usage_count: 0 }]).map(({ tool, usage_count, recent_usage_count }) => (
             <a
               href={getLocalizedPath(tool.slug, locale)}
               class="top-card flex flex-col rounded-2xl border p-4 transition-all hover:-translate-y-0.5"
@@ -126,11 +126,10 @@ function fmtLabel(tpl: string, count: number) {
           ))}
         </div>
       </section>
-    )}
 
     <!-- Featured -->
     {featuredTools.length > 0 && (
-      <section class="rounded-2xl border p-6 mb-6" style="background: var(--color-card-bg); border-color: var(--color-border)">
+      <section id="featured-tools" hidden={featuredTools.every(tool => rankedToolIds.has(tool.slug))} class="rounded-2xl border p-6 mb-6" style="background: var(--color-card-bg); border-color: var(--color-border)">
         <h2 class="flex items-center gap-2 text-xl font-bold mb-1" style="color: var(--color-text)">
           <span aria-hidden="true">⭐</span>
           {t('top_tools.featured_title', locale)}
@@ -138,7 +137,7 @@ function fmtLabel(tpl: string, count: number) {
         <p class="text-sm mb-5" style="color: var(--color-text-secondary)">{t('top_tools.featured_subtitle', locale)}</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {featuredTools.map((tool) => (
-            <a
+            <a data-featured={tool.slug} hidden={rankedToolIds.has(tool.slug)}
               href={getLocalizedPath(tool.slug, locale)}
               class="top-card flex flex-col rounded-2xl border p-4 transition-all hover:-translate-y-0.5"
               style="text-decoration: none; border-color: rgba(191,219,254,.6); background: linear-gradient(180deg,#f8fbff,#fff); box-shadow: 0 6px 18px rgba(15,23,42,.05)"
@@ -173,3 +172,46 @@ function fmtLabel(tpl: string, count: number) {
     border-color: rgba(96, 165, 250, .6) !important;
   }
 </style>
+
+<style>
+  #ranked-tools[hidden], #featured-tools[hidden], [data-featured][hidden] { display: none !important; }
+</style>
+<script>
+  import { fetchToolUsageRanked } from '@/lib/content-api';
+
+  async function refreshRanking() {
+    const section = document.querySelector<HTMLElement>('#ranked-tools');
+    const template = section?.querySelector('a');
+    if (!section || !template) return;
+    const rows = await fetchToolUsageRanked(12);
+    const catalog = new Map<string, string[]>(
+      JSON.parse(section.dataset.catalog!).map(([id, ...info]: string[]) => [id, info])
+    );
+    const visible = new Set<string>();
+    const cards = document.createDocumentFragment();
+    for (const {tool_id, usage_count, recent_usage_count} of rows) {
+      const info = catalog.get(tool_id);
+      if (!info || visible.has(tool_id)) continue;
+      const card = template.cloneNode(true) as HTMLAnchorElement;
+      card.href = info[0];
+      card.querySelector('strong')!.textContent = info[1];
+      card.querySelector('span')!.textContent = info[2];
+      card.querySelector('em')!.textContent = [
+        section.dataset.recent!.replace('{count}', String(recent_usage_count)),
+        section.dataset.total!.replace('{count}', String(usage_count)),
+      ].join(' · ');
+      visible.add(tool_id);
+      cards.append(card);
+    }
+    if (!visible.size) return;
+    template.parentElement!.replaceChildren(cards);
+    section.hidden = false;
+    const featured = document.querySelector<HTMLElement>('#featured-tools');
+    if (featured) {
+      const links = featured.querySelectorAll<HTMLElement>('[data-featured]');
+      links.forEach(link => link.hidden = visible.has(link.dataset.featured!));
+      featured.hidden = !Array.from(links).some(link => !link.hidden);
+    }
+  }
+  refreshRanking().catch(() => {});
+</script>

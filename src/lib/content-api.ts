@@ -194,7 +194,7 @@ export interface RankedTool {
 }
 
 export async function fetchToolUsageRanked(limit = 6): Promise<RankedTool[]> {
-  const res = await fetch(`${CONTENT_API_BASE}/api/tool-usage/ranked?site_id=${SITE_ID}&limit=${limit}`);
+  const res = await fetch(`${CONTENT_API_BASE}/api/tool-usage/ranked?site_id=${SITE_ID}&limit=${limit}`, { signal: AbortSignal.timeout(5000) });
   if (!res.ok) return [];
   const json = await res.json();
   return json.data || [];
