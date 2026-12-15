@@ -39,6 +39,7 @@ export default defineConfig({
     sitemap({
       customPages: [...exifcheckBlogCategoryPages, ...exifcheckBlogArticlePages],
       filter: (page) => {
+        if (new URL(page).pathname.startsWith('/content-backup/')) return false;
         const pathname = new URL(page).pathname.replace(/\/+$/, '') || '/';
         return !pathname.includes('/404') && pathname !== '/q';
       },

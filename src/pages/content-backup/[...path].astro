@@ -1,0 +1,115 @@
+---
+import BlogLayout from '@/layouts/BlogLayout.astro';
+import { t, getLocalizedPath } from '@/i18n/utils';
+import type { Locale } from '@/i18n/config';
+import { fetchArticles, fetchArticleBySlug, fetchCategories, type Article, type Category } from '@/lib/content-api';
+
+export const prerender = true;
+interface Props {
+  locale: Locale;
+  path: string;
+  categories: Category[];
+  articles?: Article[];
+  article?: Article;
+  category?: Category;
+}
+
+export async function getStaticPaths() {
+  async function retry<T>(load: () => Promise<T>): Promise<T> {
+    for (let attempt = 0; ; attempt++) {
+      try { return await load(); }
+      catch (error) {
+        if (attempt >= 2) throw error;
+        await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+      }
+    }
+  }
+  const routes: {params: {path: string}, props: Props}[] = [];
+  for (const locale of ['en','ja','zh-CN','zh-TW'] as const) {
+    const categories = await retry(() => fetchCategories(locale));
+    const add = (path: string, props: Partial<Props> = {}) => {
+      const prefix = locale === 'en' ? '' : locale + '/';
+      routes.push({params: {path: prefix + path}, props: {locale, path, categories, ...props}});
+    };
+    const first = await retry(() => fetchArticles(1, 20, undefined, locale));
+    const rows = [...first.articles];
+    for (let page = 2; page <= first.pages; page++) {
+      rows.push(...(await retry(() => fetchArticles(page, 20, undefined, locale))).articles);
+    }
+    rows.push(...(await retry(() => fetchArticles(1, 100, 'exifcheck', locale))).articles);
+    const articles = [...new Map(rows.map(row => [row.slug, row])).values()];
+    const valid = (part: string) => /^[a-z0-9_-]+$/i.test(part);
+    add('blog', {articles});
+    add('topics');
+    for (const category of categories) {
+      if (!valid(category.slug)) continue;
+      const subset = articles.filter(row => row.category_key === category.slug);
+      add('topics/' + category.slug, {category, articles: subset});
+      add('topics/' + category.slug + '/articles', {category, articles: subset});
+    }
+    // 限制并发，两个入口复用同一份文章正文。
+    for (let i = 0; i < articles.length; i += 4) {
+      await Promise.all(articles.slice(i, i + 4).map(async row => {
+        if (!valid(row.slug)) return;
+        const article = await retry(() => fetchArticleBySlug(row.slug, locale));
+        if (!article) return;
+        add('blog/' + row.slug, {article});
+        if (valid(article.category_key)) add('topics/' + article.category_key + '/' + row.slug, {article});
+      }));
+    }
+  }
+  return routes;
+}
+
+const {locale, path, categories, articles, article, category} = Astro.props;
+const url = (slug: string) => getLocalizedPath(slug, locale);
+const title = article?.title || category?.name || t(path === 'blog' ? 'blog.title' : 'topics.title', locale);
+---
+<BlogLayout title={title} description={article?.summary || category?.desc || t('blog.subtitle',locale)}
+  locale={locale} canonicalPath={path} showAlternates={false}>
+  <nav class="flex flex-wrap gap-4">
+    <a href={url('blog')}>{t('blog.title',locale)}</a>
+    <a href={url('topics')}>{t('topics.title',locale)}</a>
+  </nav>
+  <h1>{title}</h1>
+  {article ? <div set:html={article.content} /> : (
+    <>
+      <nav class="flex flex-wrap gap-4">
+        {categories.map(cat => <a href={url('topics/' + cat.slug)}>{cat.name}</a>)}
+      </nav>
+      {articles && <div id="backup-list" data-category={category?.slug}>
+        {articles.map(row => <section data-category={row.category_key}>
+          <h2><a href={url(category ? 'topics/' + category.slug + '/' + row.slug : 'blog/' + row.slug)}>{row.title}</a></h2>
+          <p>{row.summary}</p>
+        </section>)}
+      </div>}
+    </>
+  )}
+</BlogLayout>
+<script>
+  import { getContentPage } from '@/lib/content-routing';
+  const list = document.querySelector<HTMLElement>('#backup-list');
+  if (list) {
+    const params = new URLSearchParams(location.search);
+    const category = list.dataset.category || params.get('category');
+    const page = getContentPage(params);
+    const items = Array.from(list.querySelectorAll<HTMLElement>('section'));
+    const matches = items.filter(item => !category || item.dataset.category === category);
+    if (!page || page > Math.max(1, Math.ceil(matches.length / 20)) || (category && !matches.length)) {
+      list.replaceChildren('404');
+    } else {
+      list.replaceChildren(...matches.slice((page - 1) * 20, page * 20));
+      const nav = document.createElement('nav');
+      for (let n = 1; n <= Math.ceil(matches.length / 20); n++) {
+        const link = document.createElement('a');
+        params.set('page', String(n));
+        link.href = '?' + params;
+        link.textContent = String(n);
+        link.style.padding = '0.6em';
+        if (n === page) link.setAttribute('aria-current','page');
+        nav.append(link);
+      }
+      if (nav.childElementCount > 1) list.append(nav);
+    }
+  }
+</script>

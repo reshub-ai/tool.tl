@@ -37,8 +37,8 @@ const { title, description, locale, canonicalPath, canonicalQuery, showAlternate
 >
   <Fragment slot="header">
     <Header locale={locale}>
-      <LanguageSwitcher slot="language-switcher" locale={locale} currentPath={Astro.url.pathname} />
-      <LanguageSwitcher slot="language-switcher-mobile" locale={locale} currentPath={Astro.url.pathname} />
+      <LanguageSwitcher slot="language-switcher" locale={locale} currentPath={Astro.url.pathname.replace(/^\/content-backup\//, '/')} />
+      <LanguageSwitcher slot="language-switcher-mobile" locale={locale} currentPath={Astro.url.pathname.replace(/^\/content-backup\//, '/')} />
     </Header>
   </Fragment>
 
