@@ -17,9 +17,10 @@ let articles = { articles: [] as any[], total: 0, pages: 0 };
 let categories: any[] = [];
 
 try {
-  categories = await fetchCategories(locale);
+  [categories, articles] = await Promise.all([
+    fetchCategories(locale), fetchArticles(page, 20, categorySlug, locale),
+  ]);
   if (categorySlug && !categories.some(c => c.slug === categorySlug)) return contentError(404, locale);
-  articles = await fetchArticles(page, 20, categorySlug, locale);
 } catch {
   return contentError(503, locale);
 }

@@ -11,6 +11,12 @@ const CONTENT_API_BASE =
 /** tool.tl = site_id 2 in the shared content platform */
 const SITE_ID = '2';
 
+// 线上读取超时后由中间件返回上次构建的文档，构建时允许更长的回源时间。
+function readContent(url: string) {
+  const edge = typeof caches !== 'undefined' && 'default' in caches;
+  return fetch(url, { signal: AbortSignal.timeout(edge ? 3000 : 20000) });
+}
+
 export interface Article {
   id: number;
   slug: string;
@@ -72,7 +78,7 @@ export async function fetchArticles(
   });
   if (categorySlug) params.set('category', categorySlug);
 
-  const res = await fetch(`${CONTENT_API_BASE}/api/articles?${params}`);
+  const res = await readContent(`${CONTENT_API_BASE}/api/articles?${params}`);
   if (!res.ok) throw new Error(`Articles API error: ${res.status}`);
   const json = await res.json();
   // API returns { data: [...], ok: true, total: N }
@@ -104,7 +110,7 @@ export async function fetchArticleBySlug(slug: string, locale = 'en'): Promise<A
   const migrated = migratedArticles.find((article) => article.slug === slug && article.locale === locale);
   if (migrated) return migrated;
 
-  const res = await fetch(`${CONTENT_API_BASE}/api/articles/${encodeURIComponent(slug)}?site_id=${SITE_ID}&lang=${locale}`);
+  const res = await readContent(`${CONTENT_API_BASE}/api/articles/${encodeURIComponent(slug)}?site_id=${SITE_ID}&lang=${locale}`);
   if (res.status === 404) {
     return migratedArticles.find((article) => article.slug === slug && article.locale === locale) || null;
   }
@@ -131,7 +137,7 @@ export async function fetchArticleBySlug(slug: string, locale = 'en'): Promise<A
 }
 
 export async function fetchCategories(locale = 'en'): Promise<Category[]> {
-  const res = await fetch(`${CONTENT_API_BASE}/api/categories?site_id=${SITE_ID}&lang=${locale}`);
+  const res = await readContent(`${CONTENT_API_BASE}/api/categories?site_id=${SITE_ID}&lang=${locale}`);
   if (!res.ok) throw new Error(`Categories API error: ${res.status}`);
   const json = await res.json();
   // API returns { data: [...], ok: true } with key/name/article_count

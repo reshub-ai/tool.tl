@@ -21,11 +21,11 @@ let category: any = null;
 let articles = { articles: [] as any[], total: 0, pages: 0 };
 
 try {
-  const categories = await fetchCategories(locale);
-  category = categories.find((c: any) => c.slug === categorySlug);
-  if (category) {
-    articles = await fetchArticles(page, 20, category.slug, locale);
-  }
+  const [categories, listing] = await Promise.all([
+    fetchCategories(locale), fetchArticles(page, 20, categorySlug, locale),
+  ]);
+  category = categories.find(c => c.slug === categorySlug);
+  articles = listing;
 } catch {
   return contentError(503, locale);
 }
